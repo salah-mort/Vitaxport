@@ -7,21 +7,20 @@ export const Footer = () => {
     const { t, i18n } = useTranslation();
 
     return (
-        <footer className="bg-card pt-32 pb-16 px-6 relative overflow-hidden border-t border-border">
+        <footer className="bg-card pt-16 md:pt-20 lg:pt-32 pb-16 px-6 relative overflow-hidden border-t border-border">
             {/* Decorative Background */}
             <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2" />
             <div className="absolute top-0 left-0 w-[300px] h-[300px] bg-secondary/5 blur-[100px] rounded-full -translate-y-1/2 -translate-x-1/2" />
 
             <div className="max-w-7xl mx-auto relative z-10">
-                <div className="grid lg:grid-cols-4 gap-20 mb-24">
+                <div className="grid lg:grid-cols-4 gap-10 md:gap-16 lg:gap-20 mb-16 md:mb-24">
                     <div className="lg:col-span-2 text-start">
                         <div className="flex items-center gap-4 mb-10 group cursor-pointer w-fit">
-                            <div className="w-14 h-14 rounded-2xl flex items-center justify-center overflow-hidden group-hover:scale-105 transition-transform duration-500 relative">
+                            <div className="w-14 h-14 rounded-2xl flex items-center justify-center overflow-hidden group-hover:scale-105 transition-transform duration-500 relative bg-white/10 p-2">
                                 <img
                                     src="/logo.jpeg"
                                     alt="Logo"
-                                    className="w-full h-full object-contain scale-150 translate-y-[-15%]"
-                                    style={{ filter: 'drop-shadow(0 2px 8px rgba(16, 185, 129, 0.2))' }}
+                                    className="w-full h-full object-contain drop-shadow-sm"
                                 />
                             </div>
                             <div className="flex flex-col">

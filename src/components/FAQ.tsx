@@ -50,9 +50,9 @@ export const FAQ = () => {
     const faqItems = t('faq.items', { returnObjects: true }) as { q: string, a: string }[];
 
     return (
-        <section className="py-32 px-6 relative overflow-hidden" id="faq">
+        <section className="py-16 md:py-20 lg:py-32 px-6 relative overflow-hidden" id="faq">
             <div className="max-w-7xl mx-auto">
-                <div className="flex flex-col md:flex-row gap-20">
+                <div className="flex flex-col md:flex-row gap-8 md:gap-12 lg:gap-20">
                     <div className="md:w-1/3">
                         <motion.div
                             initial={{ opacity: 0, x: -20 }}
@@ -64,7 +64,7 @@ export const FAQ = () => {
                                 <HelpCircle size={14} />
                                 {t('faq.badge')}
                             </div>
-                            <h2 className="text-5xl md:text-6xl font-black mb-8 tracking-tighter leading-[0.9]">
+                            <h2 className="text-4xl md:text-5xl lg:text-6xl font-black mb-8 tracking-tighter leading-[0.9]">
                                 {t('faq.title')} <br />
                                 <span className="text-primary">{t('faq.highlight')}</span>
                             </h2>
@@ -79,7 +79,7 @@ export const FAQ = () => {
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            className="bg-card/30 backdrop-blur-xl rounded-[3rem] p-8 md:p-12 border border-border"
+                            className="bg-card/30 backdrop-blur-xl rounded-2xl md:rounded-[3rem] p-6 md:p-8 lg:p-12 border border-border"
                         >
                             {faqItems.map((item, index) => (
                                 <FAQItem

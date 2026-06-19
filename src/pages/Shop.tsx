@@ -42,10 +42,10 @@ export const Shop = () => {
     });
 
     return (
-        <div className="pt-40 pb-32 px-6 min-h-screen bg-background transition-colors duration-500">
+        <div className="pt-24 md:pt-32 lg:pt-40 pb-16 md:pb-20 lg:pb-32 px-6 min-h-screen bg-background transition-colors duration-500">
             <div className="max-w-7xl mx-auto">
                 {/* Header Section */}
-                <div className="flex flex-col lg:flex-row items-end justify-between mb-20 gap-12">
+                <div className="flex flex-col lg:flex-row items-end justify-between mb-10 md:mb-16 lg:mb-20 gap-12">
                     <div className="max-w-2xl text-start">
                         <motion.div
                             initial={{ opacity: 0, x: 20 }}
@@ -59,7 +59,7 @@ export const Shop = () => {
                             initial={{ opacity: 0, y: 30 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.1 }}
-                            className="text-6xl md:text-8xl font-black tracking-tight leading-none mb-6"
+                            className="text-5xl md:text-6xl lg:text-8xl font-black tracking-tight leading-none mb-6"
                         >
                             {t('shop.title').split(' ')[0]} <span className="text-primary italic">{t('shop.title').split(' ').slice(1).join(' ')}</span>
                         </motion.h1>
@@ -81,7 +81,7 @@ export const Shop = () => {
                 </div>
 
                 {/* Filters & Categories */}
-                <div className="flex flex-wrap items-center gap-4 mb-20">
+                <div className="flex flex-wrap items-center gap-4 mb-10 md:mb-16 lg:mb-20">
                     <div className="flex items-center gap-3 px-6 py-4 bg-foreground text-background rounded-2xl shrink-0 shadow-xl">
                         <Filter size={20} />
                         <span className="text-sm font-black tracking-tight">{t('shop.filter')}</span>
@@ -121,7 +121,7 @@ export const Shop = () => {
                                 whileHover={{ y: -15 }}
                                 className="group relative text-start"
                             >
-                                <div className="relative aspect-[4/5] rounded-[3.5rem] overflow-hidden bg-card border border-border mb-8 group-hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.15)] transition-all duration-700">
+                                <div className="relative aspect-[4/5] rounded-2xl md:rounded-[3.5rem] overflow-hidden bg-card border border-border mb-8 group-hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.15)] transition-all duration-700">
                                     <img
                                         src={product.image}
                                         alt={product.name}
@@ -175,7 +175,7 @@ export const Shop = () => {
                     <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
-                        className="text-center py-40 bg-card rounded-[4rem] border-2 border-dashed border-border mt-10"
+                        className="text-center py-16 md:py-24 lg:py-40 bg-card rounded-2xl md:rounded-[4rem] border-2 border-dashed border-border mt-10"
                     >
                         <div className="text-8xl mb-10 animate-bounce">🏜️</div>
                         <h3 className="text-4xl font-black mb-4 tracking-tight">{t('shop.empty.title')}</h3>
@@ -193,7 +193,7 @@ export const Shop = () => {
                     initial={{ opacity: 0, y: 40 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    className="mt-32 p-12 md:p-20 rounded-[4rem] bg-foreground text-background relative overflow-hidden group"
+                    className="mt-16 md:mt-24 lg:mt-32 p-8 md:p-12 lg:p-20 rounded-2xl md:rounded-[4rem] bg-foreground text-background relative overflow-hidden group"
                 >
                     <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/20 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2" />
 

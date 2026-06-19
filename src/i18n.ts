@@ -8,92 +8,142 @@ const resources = {
                 home: 'الرئيسية',
                 story: 'قصتنا',
                 shop: 'المتجر',
-                services: 'خدماتنا',
-                values: 'قيمنا',
+                services: 'كيف نعمل',
                 contact: 'اتصل بنا'
             },
             hero: {
-                badge: 'الجودة و الصمود في غزة',
-                title_prefix: '🌱 فيتاكسبورت',
-                title_main: 'جسر الأمل يربط',
-                title_highlight: 'غزة بالعالم',
-                desc: 'نحن الخيار الأول في استيراد وتوريد المواد الغذائية الموثوقة. نجمع بين الخبرة الدولية والروح الفلسطينية الأصيلة لضمان حياة كريمة لأهلنا.',
-                cta_start: 'ابدأ معنا الآن',
-                cta_services: 'خدماتنا',
-                stats: {
-                    points: 'نقطة توريد',
-                    support: 'دعم متكامل',
-                    quality: 'جودة موثوقة'
-                },
-                status: {
-                    new_shipment: 'شحنة جديدة',
-                    shipment_desc: 'تمت معالجة التوريد بنجاح',
-                    quality_check: 'فحص الجودة',
-                    quality_desc: 'مطابق للمعايير الدولية'
-                }
+                badge: 'موثوقية وجودة من غزة للعالم',
+                title: 'غذاء موثوق يصل لكم',
+                subtitle: 'دون مساومة على الجودة',
+                desc: 'نستورد وندير الشحن ونضمن وصول أجود المنتجات الغذائية إلى تجار الجملة والمؤسسات في غزة — بثقة وشفافية تامة.',
+                cta: 'نعم، أريد حلاً موثوقاً',
+                cta_sub: 'مجاناً — استشارة بدون التزام',
+                trust_1: 'منذ 2018',
+                trust_2: '+150 نقطة توريد',
+                trust_3: '100% جودة مضمونة'
             },
-            services: {
-                badge: 'حلولنا المتكاملة',
-                title: 'ماذا نقدم؟',
-                desc: 'نوفر حلولاً تبدأ من اختيار المنتج في بلد المنشأ وحتى وصوله إلى مائدة المستهلك في غزة رغم كل التحديات.',
+            problem: {
+                badge: 'هل تعاني من هذه المشاكل؟',
+                title: 'الإمدادات الغذائية في غزة',
+                highlight: 'غير مستقرة',
                 items: [
-                    {
-                        title: 'الاستيراد والتوريد',
-                        text: 'نستورد أجود المواد الغذائية من مصادر موثوقة عالمياً ونضمن وصولها بأفضل الحالات.'
-                    },
-                    {
-                        title: 'إدارة الشحن واللوجستيات',
-                        text: 'فريقنا المحترف في مصر يدير كل مراحل الشحن والتخليص لضمان سرعة التسليم.'
-                    },
-                    {
-                        title: 'دعم المؤسسات',
-                        text: 'حلول مخصصة للمؤسسات المجتمعية والخيرية في غزة لتوفير الغذاء للعائلات.'
-                    }
+                    { icon: '⏰', text: 'تأخير في وصول الشحنات يسبب خسائر مالية وثقة العملاء' },
+                    { icon: '📉', text: 'جودة غير ثابتة — مرة ممتازة ومرة سيئة' },
+                    { icon: '💰', text: 'أسعار مرتفعة بسبب قلة الخيارات الموثوقة' },
+                    { icon: '🤷', text: 'لا أحد يضمن لك وصول البضاعة في الوقت المحدد' }
                 ],
-                readMore: 'اقرأ المزيد'
+                cta: 'نعم، هذا هو وضعي بالضبط'
             },
-            story_preview: {
-                badge: 'قصتنا وبإختصار',
-                title: 'رسالة صمود',
-                highlight: 'من قلب غزة',
-                text1: 'في بيت بسيط بقلب غزة، بدأت رؤيتنا لإطعام أهلنا بجودة لا تساوم. فيتاكسبورت لم تكن مجرد تجارة، بل كانت محاولة لكسر الحواجز وتأمين غدٍ أفضل.',
-                text2: 'كل منتج يصل إليكم هو قصة نجاح لفريقنا الذي يواجه المستحيلات يومياً من أجلكم.',
-                cta: 'تصفح القصة الكاملة',
-                since: 'منذ ٢٠١٨'
+            solution: {
+                badge: 'كيف نعمل',
+                title: 'التوريد مع فيتاكسبورت',
+                highlight: 'في 3 خطوات',
+                steps: [
+                    { num: '01', title: 'نختار المنتج', desc: 'من أفضل المصادر العالمية حسب طلبك — زيت زيتون، تمر، بقوليات، بهارات.' },
+                    { num: '02', title: 'نشحن ونضمن', desc: 'فريقنا في مصر يدير التخليص الجمركي والشحن حتى غزة بجودة مضمونة.' },
+                    { num: '03', title: 'نوصل لبابك', desc: 'نوصلك الطلب لمخزنك أو مؤسستك في الوقت المتفق عليه.' }
+                ],
+                note: 'كل شحنة تخضع لفحص جودة قبل التوصيل'
             },
-            values: {
-                badge: 'قيم تمنحنا القوة',
-                title: 'قيمنا الأساسية',
-                desc: 'المبادئ التي تقود كل قرار نتخذه في فيتاكسبورت لتعزيز صمودنا.',
+            benefits: {
+                badge: 'لماذا فيتاكسبورت؟',
+                title: 'التعامل معنا معناه',
                 items: [
-                    { title: 'موثوقية مطلقة', desc: 'نضمن جودة كل منتج يمر عبر مكاتبنا في مصر وغزة بمعايير فحص صارمة.' },
-                    { title: 'شفافية كاملة', desc: 'نتواصل بوضوح مع عملائنا وشركائنا في كل خطوة من رحلة التوريد.' },
-                    { title: 'صمود فلسطيني', desc: 'نعمل بروح الإصرار لتجاوز كل العقبات اللوجستية وتأمين الغذاء لأهلنا.' }
+                    { icon: '⏱️', title: 'وفر وقتك وجهدك', desc: 'احنا ندير كل شيء من الاستيراد حتى التوصيل. أنت فقط تركز على نشاطك التجاري.' },
+                    { icon: '🛡️', title: 'قلل المخاطرة', desc: 'جودة مضمونة مع فحص دقيق لكل شحنة. ما تستلمش بضاعة إلا بعد التأكد من مطابقتها للمواصفات.' },
+                    { icon: '🌍', title: 'نوع مصادرك', desc: 'خيارات عالمية مش محدودة بالسوق المحلي. احصل على منتجات تنافس أفضل الماركات.' }
                 ]
             },
+            testimonials: {
+                badge: 'ثقة شركائنا',
+                title: 'نفس المشكلة التي تواجهها',
+                highlight: 'وصلوا لحل',
+                items: [
+                    { name: 'أحمد عيد', role: 'تاجر جملة — غزة', content: 'كنا نواجه مشاكل في استقرار التوريد طول الوقت. من أول شحنة مع فيتاكسبورت، تغير كل شيء. الجودة ثابتة والمواعيد مضبوطة. ما عدنا نبحث عن مورد غيره.' },
+                    { name: 'ليلى حسن', role: 'مديرة مشتريات — مؤسسة إغاثية', content: 'فريق محترف وتواصل شفاف. فيتاكسبورت خلانا نوفر وقت وجهد كبير في البحث عن موردين موثوقين. أنصح فيهم كل المؤسسات.' },
+                    { name: 'خالد يوسف', role: 'مدير فرع — غزة', content: 'منتجاتهم تنافس أفضل الماركات العالمية. اشتغلنا معهم من 3 سنين وما فيهم أي ملاحظة. التزام ومواعيد وجودة.' }
+                ]
+            },
+            plan: {
+                badge: 'خطة العمل',
+                title: 'تبدأ معنا',
+                highlight: 'في 3 خطوات فقط',
+                steps: [
+                    { icon: '💬', title: 'تواصل معنا', desc: 'واتساب أو نموذج الاتصال — أي طريقة تناسبك' },
+                    { icon: '📋', title: 'أخبرنا باحتياجاتك', desc: 'المنتجات، الكمية، الموعد المطلوب' },
+                    { icon: '🚀', title: 'نبدأ التوريد', desc: 'نؤكد لك الجودة وموعد التسليم قبل البدء' }
+                ],
+                cta: 'أبدأ الآن'
+            },
+            comparison: {
+                badge: 'فكرت تنتظر أكثر؟',
+                title: 'فيتاكسبورت ولا',
+                highlight: 'الإنتظار والمورد العشوائي',
+                rows: [
+                    { label: 'جودة ثابتة', us: true, them: false },
+                    { label: 'التزام بالمواعيد', us: true, them: false },
+                    { label: 'تشكيلة واسعة', us: true, them: false },
+                    { label: 'شفافية تامة', us: true, them: false },
+                    { label: 'ضمان استبدال أو استرجاع', us: true, them: false }
+                ],
+                footer: 'الفرق واضح. لا تخاطر بسمعتك.'
+            },
+            urgency: {
+                badge: 'لا تؤجل',
+                title: 'لماذا',
+                highlight: 'نبدأ الآن؟',
+                reasons: [
+                    'مواسم الشحن تتغير كل شهر — الأسعار في ارتفاع',
+                    'نعمل بطاقة استيعاب محدودة كل شهر (شحنات)',
+                    'كل شهر تأخير = خسارة مبيعات وثقة عملائك'
+                ],
+                cta: 'احجز استشارتك المجانية الآن',
+                cta_sub: 'بدون أي التزام — مجرد محادثة'
+            },
+            faq: {
+                badge: 'أسئلة تخطر ببالك',
+                title: 'إجابات',
+                highlight: 'واضحة ومباشرة',
+                items: [
+                    { q: 'كيف أتأكد من جودة المنتجات قبل الاستلام؟', a: 'نقوم بفحص كل شحنة قبل شحنها من بلد المنشأ، ونرسل لك تقرير الجودة. إذا المنتج ما طابق المواصفات، لك حق الاستبدال أو الاسترجاع.' },
+                    { q: 'ما هي طريقة الدفع؟', a: 'نقدم خيارات دفع مرنة تناسب طبيعة عملك. نناقشها معك في المكالمة الأولى ونختار الأنسب.' },
+                    { q: 'كم يستغرق وصول الطلب من وقت الطلب؟', a: 'حسب المنتج والكمية، لكن معظم الشحنات تصل خلال 7-14 يوم عمل من تاريخ التأكيد. نخبرك بالوقت المحدد قبل البدء.' },
+                    { q: 'هل تتعاملون مع المؤسسات الخيرية والإغاثية؟', a: 'نعم، هذا جزء أساسي من عملنا. نقدم حلولاً مخصصة للمؤسسات لدعم العائلات في غزة بجودة عالية.' },
+                    { q: 'ماذا لو تأخرت الشحنة أو وصلت بجودة مختلفة؟', a: 'نضمن لك وصول المنتج بالمواصفات المتفق عليها. إذا حدث تأخير أو اختلاف بالجودة، نتحمل المسؤولية ونعوضك.' }
+                ]
+            },
+            final_cta: {
+                badge: 'الخطوة الأخيرة',
+                title: 'جاهز لتجربة توريد مختلفة؟',
+                desc: 'لا تنتظر حتى تتعطل أعمالك. تواصل معنا اليوم وفريقنا سيرد عليك خلال 24 ساعة.',
+                guarantee: 'غير راضٍ عن الجودة؟ نستبدل المنتج أو نعيد لك المبلغ بالكامل.',
+                cta_whatsapp: 'تواصل عبر واتساب',
+                cta_form: 'أرسل استفسارك',
+                phone: '+970 59 999 4455'
+            },
             contact: {
-                title: 'لنكن شركاء في',
-                highlight: 'رحلة النجاح',
-                desc: 'سواء كنت تاجراً أو مؤسسة، نحن هنا لتقديم أفضل الحلول الغذائية لك. تواصل معنا اليوم لنبدأ العمل معاً.',
+                title: 'أرسل لنا',
+                highlight: 'استفسارك',
+                desc: 'املأ النموذج وفريقنا سيرد عليك خلال 24 ساعة.',
                 form: {
                     name: 'الاسم بالكامل',
                     name_placeholder: 'مثال: أحمد محمد',
                     email: 'البريد الإلكتروني',
                     email_placeholder: 'name@example.com',
-                    message: 'رسالتك',
-                    message_placeholder: 'كيف يمكننا مساعدتك؟',
-                    submit: 'إرسال الرسالة'
+                    message: 'كيف نساعدك؟',
+                    message_placeholder: 'أخبرنا عن احتياجاتك...',
+                    submit: 'إرسال'
                 },
                 info: {
                     offices: 'مكاتبنا',
-                    offices_desc: 'غزة - فلسطين | القاهرة - مصر',
+                    offices_desc: 'غزة — فلسطين | القاهرة — مصر',
                     email: 'البريد الإلكتروني',
                     phone: 'رقم الهاتف',
                     phone_val: '+970 59 999 4455',
                     whatsapp: 'واتساب'
                 },
                 success_title: 'تم الإرسال بنجاح!',
-                success_desc: 'سنقوم بالرد عليك في أقرب وقت ممكن.'
+                success_desc: 'سنرد عليك في أقرب وقت ممكن.'
             },
             shop: {
                 title: 'تسوق الجودة',
@@ -143,7 +193,7 @@ const resources = {
                 }
             },
             footer: {
-                about: 'الشركة الرائدة في مجال استيراد وتوريد المواد الغذائية إلى قطاع غزة، ملتزمون بالجود والشفافية والصمود لأجل عائلاتنا.',
+                about: 'الشركة الرائدة في مجال استيراد وتوريد المواد الغذائية إلى قطاع غزة، ملتزمون بالجودة والشفافية والصمود لأجل عائلاتنا.',
                 sitemap: 'خارطة الموقع',
                 direct: 'تواصل مباشر',
                 offices: 'مكاتبنا',
@@ -161,26 +211,6 @@ const resources = {
                 remove: 'حذف',
                 continue: 'متابعة التسوق',
                 checkout_msg: 'مرحباً فيتاكسبورت، أود طلب المنتجات التالية:'
-            },
-            faq: {
-                badge: 'الأسئلة الشائعة',
-                title: 'لديك استفسار؟',
-                highlight: 'نحن هنا للإجابة',
-                items: [
-                    { q: 'كيف يمكنني الطلب؟', a: 'يمكنك اختيار المنتجات من المتجر وإضافتها للسلة، ثم الضغط على إتمام الطلب ليتم تحويلك مباشرة لمحادثة واتساب مع فريقنا لتأكيد الطلب.' },
-                    { q: 'هل توفرون خدمة التوصيل؟', a: 'نعم، نوفر خدمة التوصيل لجميع مناطق قطاع غزة، ونضمن وصول المنتجات بأفضل جودة.' },
-                    { q: 'هل المنتجات مطابقة للمواصفات العالمية؟', a: 'بكل تأكيد، جميع منتجاتنا مستوردة من أفضل المصادر العالمية وتخضع لرقابة صارمة لضمان الجودة.' }
-                ]
-            },
-            testimonials: {
-                badge: 'ثقة شركائنا',
-                title: 'ماذا يقولون عن',
-                highlight: 'فيتاكسبورت',
-                items: [
-                    { name: 'محمد الأحمد', role: 'تاجر جملة - غزة', content: 'فيتاكسبورت ليست مجرد مورد، بل هي شريك حقيقي في تجاوز الأزمات وتأمين الغذاء بجودة لم نعهدها من قبل.' },
-                    { name: 'د. سارة محمود', role: 'منظمة إغاثية', content: 'الالتزام بالمواعيد والشفافية العالية في التعامل جعلت فيتاكسبورت خيارنا الأول في المشاريع الإنسانية.' },
-                    { name: 'خالد يوسف', role: 'مدير سلسلة كارفور', content: 'جودة المنتجات المستوردة من خلالهم تنافس المعايير العالمية، نحن فخورون بهذا التعاون الفلسطيني.' }
-                ]
             }
         }
     },
@@ -190,87 +220,137 @@ const resources = {
                 home: 'Home',
                 story: 'Our Story',
                 shop: 'Shop',
-                services: 'Services',
-                values: 'Values',
+                services: 'How It Works',
                 contact: 'Contact'
             },
             hero: {
-                badge: 'Quality & Resilience in Gaza',
-                title_prefix: '🌱 VitaXport',
-                title_main: 'Bridge of Hope Connecting',
-                title_highlight: 'Gaza to the World',
-                desc: 'We are the first choice in reliable food import and supply. We combine international expertise with the authentic Palestinian spirit to ensure a decent life for our people.',
-                cta_start: 'Start Now',
-                cta_services: 'Our Services',
-                stats: {
-                    points: 'Supply Points',
-                    support: 'Full Support',
-                    quality: 'Trusted Quality'
-                },
-                status: {
-                    new_shipment: 'New Shipment',
-                    shipment_desc: 'Supply processed successfully',
-                    quality_check: 'Quality Check',
-                    quality_desc: 'Matches International Standards'
-                }
+                badge: 'Trust & Quality from Gaza to the World',
+                title: 'Reliable Food Supply',
+                subtitle: 'Without Compromising Quality',
+                desc: 'We import, ship, and deliver the finest food products to wholesalers and institutions in Gaza — with trust and full transparency.',
+                cta: 'Yes, I Want a Reliable Supplier',
+                cta_sub: 'Free — no-obligation consultation',
+                trust_1: 'Since 2018',
+                trust_2: '150+ Supply Points',
+                trust_3: '100% Quality Guaranteed'
             },
-            services: {
-                badge: 'Integrated Solutions',
-                title: 'What We Offer?',
-                desc: 'We provide solutions starting from selecting the product in the country of origin until it reaches the consumer\'s table in Gaza despite all challenges.',
+            problem: {
+                badge: 'Does This Sound Like You?',
+                title: 'Food Supply in Gaza',
+                highlight: 'Is Unpredictable',
                 items: [
-                    {
-                        title: 'Import & Supply',
-                        text: 'We import the finest food materials from trusted global sources and ensure they arrive in the best condition.'
-                    },
-                    {
-                        title: 'Shipping & Logistics',
-                        text: 'Our professional team in Egypt manages all stages of shipping and clearance to ensure fast delivery.'
-                    },
-                    {
-                        title: 'Institutional Support',
-                        text: 'Customized solutions for community and charitable organizations in Gaza to provide food for families.'
-                    }
+                    { icon: '⏰', text: 'Shipment delays that cost you sales and customer trust' },
+                    { icon: '📉', text: 'Inconsistent quality — good one time, bad the next' },
+                    { icon: '💰', text: 'High prices because reliable options are scarce' },
+                    { icon: '🤷', text: 'No one guarantees your goods arrive on time' }
                 ],
-                readMore: 'Read More'
+                cta: 'Yes, This Is Exactly Me'
             },
-            story_preview: {
-                badge: 'Our Story in Brief',
-                title: 'Message of Resilience',
-                highlight: 'From the Heart of Gaza',
-                text1: 'In a simple house in the heart of Gaza, our vision began to feed our people with uncompromising quality. VitaXport was not just a trade, but an attempt to break barriers and secure a better tomorrow.',
-                text2: 'Every product that reaches you is a success story for our team that faces the impossible daily for you.',
-                cta: 'Browse Full Story',
-                since: 'Since 2018'
+            solution: {
+                badge: 'How We Work',
+                title: 'Supply with VitaXport',
+                highlight: 'In 3 Steps',
+                steps: [
+                    { num: '01', title: 'We Source', desc: 'From the best global suppliers based on your needs — olive oil, dates, legumes, spices.' },
+                    { num: '02', title: 'We Ship & Check', desc: 'Our Egypt-based team handles customs clearance and shipping, quality-checking every shipment.' },
+                    { num: '03', title: 'We Deliver', desc: 'Straight to your warehouse or institution on the agreed date.' }
+                ],
+                note: 'Every shipment is quality-inspected before delivery'
             },
-            values: {
-                badge: 'Values That Give Us Strength',
-                title: 'Our Core Values',
-                desc: 'The principles that guide every decision we make at VitaXport to enhance our resilience.',
+            benefits: {
+                badge: 'Why VitaXport?',
+                title: 'Working With Us Means',
                 items: [
-                    { title: 'Absolute Reliability', desc: 'We guarantee the quality of every product that passes through our offices in Egypt and Gaza with strict inspection standards.' },
-                    { title: 'Full Transparency', desc: 'We communicate clearly with our customers and partners at every step of the supply journey.' },
-                    { title: 'Palestinian Resilience', desc: 'We work with a spirit of determination to overcome all logistical obstacles and secure food for our people.' }
+                    { icon: '⏱️', title: 'Save Time & Effort', desc: 'We handle everything from import to delivery. You focus on your business.' },
+                    { icon: '🛡️', title: 'Reduce Risk', desc: 'Guaranteed quality with strict checks on every shipment. You only receive goods that meet specs.' },
+                    { icon: '🌍', title: 'More Options', desc: 'Global products, not just local stock. Get items that compete with top international brands.' }
                 ]
             },
+            testimonials: {
+                badge: 'Trusted by Partners',
+                title: 'They Had the Same Problem',
+                highlight: 'Here\'s Their Solution',
+                items: [
+                    { name: 'Ahmed Eid', role: 'Wholesaler — Gaza', content: 'We had constant supply issues. From the first shipment with VitaXport, everything changed. Consistent quality, on-time delivery. We haven\'t looked for another supplier since.' },
+                    { name: 'Laila Hassan', role: 'Procurement Manager — Relief Org', content: 'Professional team, transparent communication. VitaXport saved us so much time and effort finding reliable suppliers. I recommend them to every organization.' },
+                    { name: 'Khaled Youssef', role: 'Branch Manager — Gaza', content: 'Their products compete with top global brands. We\'ve worked with them for 3 years without a single issue. Commitment, timing, and quality — they deliver on all three.' }
+                ]
+            },
+            plan: {
+                badge: 'The Plan',
+                title: 'Get Started',
+                highlight: 'In 3 Simple Steps',
+                steps: [
+                    { icon: '💬', title: 'Contact Us', desc: 'WhatsApp or the form below — whatever works for you' },
+                    { icon: '📋', title: 'Tell Us Your Needs', desc: 'Products, quantity, timeline' },
+                    { icon: '🚀', title: 'We Start Supplying', desc: 'We confirm quality and delivery date before we begin' }
+                ],
+                cta: 'Start Now'
+            },
+            comparison: {
+                badge: 'Thinking of Waiting Longer?',
+                title: 'VitaXport vs',
+                highlight: 'DIY & Unreliable Suppliers',
+                rows: [
+                    { label: 'Consistent Quality', us: true, them: false },
+                    { label: 'On-Time Delivery', us: true, them: false },
+                    { label: 'Wide Product Selection', us: true, them: false },
+                    { label: 'Full Transparency', us: true, them: false },
+                    { label: 'Replacement or Refund Guarantee', us: true, them: false }
+                ],
+                footer: 'The difference is clear. Don\'t risk your reputation.'
+            },
+            urgency: {
+                badge: 'Don\'t Wait',
+                title: 'Why Start',
+                highlight: 'Now?',
+                reasons: [
+                    'Shipping seasons change every month — rates are rising',
+                    'We have limited monthly capacity',
+                    'Every month of delay = lost sales and customer trust'
+                ],
+                cta: 'Book Your Free Consultation',
+                cta_sub: 'No commitment — just a conversation'
+            },
+            faq: {
+                badge: 'Questions You Might Have',
+                title: 'Clear',
+                highlight: 'Answers',
+                items: [
+                    { q: 'How do I know the quality is good before I receive it?', a: 'We inspect every shipment before it leaves the origin country and send you a quality report. If the product doesn\'t meet specs, you can replace or return it.' },
+                    { q: 'What are the payment terms?', a: 'We offer flexible payment options based on your business needs. We\'ll discuss them in our first call and choose what works best.' },
+                    { q: 'How long does delivery take from order?', a: 'Depending on the product and quantity, most shipments arrive within 7-14 business days from confirmation. We tell you the exact timeline before starting.' },
+                    { q: 'Do you work with charities and NGOs?', a: 'Yes — this is a core part of our mission. We provide custom solutions for organizations supporting families in Gaza with high-quality food.' },
+                    { q: 'What if my shipment is delayed or not as expected?', a: 'We guarantee the product meets the agreed specs. If there\'s a delay or quality issue, we take responsibility and make it right.' }
+                ]
+            },
+            final_cta: {
+                badge: 'Last Step',
+                title: 'Ready for a Better Supply Experience?',
+                desc: 'Don\'t wait until your business is disrupted. Contact us today and our team will respond within 24 hours.',
+                guarantee: 'Not satisfied with quality? We\'ll replace the product or refund you in full.',
+                cta_whatsapp: 'Contact Us on WhatsApp',
+                cta_form: 'Send Your Inquiry',
+                phone: '+970 59 999 4455'
+            },
             contact: {
-                title: 'Let\'s Be Partners in',
-                highlight: 'The Journey of Success',
-                desc: 'Whether you are a merchant or an institution, we are here to provide the best food solutions for you. Contact us today to start working together.',
+                title: 'Send Us',
+                highlight: 'Your Inquiry',
+                desc: 'Fill the form and our team will respond within 24 hours.',
                 form: {
                     name: 'Full Name',
                     name_placeholder: 'Example: Ahmed Mohamed',
-                    email: 'Email Address',
+                    email: 'Email',
                     email_placeholder: 'name@example.com',
-                    message: 'Your Message',
-                    message_placeholder: 'How can we help you?',
-                    submit: 'Send Message'
+                    message: 'How can we help?',
+                    message_placeholder: 'Tell us about your needs...',
+                    submit: 'Send'
                 },
                 info: {
                     offices: 'Our Offices',
-                    offices_desc: 'Gaza - Palestine | Cairo - Egypt',
+                    offices_desc: 'Gaza — Palestine | Cairo — Egypt',
                     email: 'Email',
-                    phone: 'Phone Number',
+                    phone: 'Phone',
                     phone_val: '+970 59 999 4455',
                     whatsapp: 'WhatsApp'
                 },
@@ -325,7 +405,7 @@ const resources = {
                 }
             },
             footer: {
-                about: 'The leading company in the field of importing and supplying food materials to the Gaza Strip, committed to quality, transparency, and resilience for our families.',
+                about: 'The leading company in importing and supplying food materials to the Gaza Strip, committed to quality, transparency, and resilience for our families.',
                 sitemap: 'Sitemap',
                 direct: 'Direct Contact',
                 offices: 'Our Offices',
@@ -343,26 +423,6 @@ const resources = {
                 remove: 'Remove',
                 continue: 'Continue Shopping',
                 checkout_msg: 'Hello VitaXport, I would like to order the following products:'
-            },
-            faq: {
-                badge: 'FAQ',
-                title: 'Have questions?',
-                highlight: 'We have answers',
-                items: [
-                    { q: 'How can I order?', a: 'You can choose products from the shop, add them to the cart, then click checkout to be redirected to a WhatsApp chat with our team to confirm the order.' },
-                    { q: 'Do you provide delivery service?', a: 'Yes, we provide delivery to all areas of the Gaza Strip, and we guarantee that products arrive in the best quality.' },
-                    { q: 'Are the products compliant with international standards?', a: 'Definitely, all our products are imported from the best global sources and subject to strict quality control.' }
-                ]
-            },
-            testimonials: {
-                badge: 'Partners Trust',
-                title: 'What they say about',
-                highlight: 'VitaXport',
-                items: [
-                    { name: 'Mohamed Al-Ahmed', role: 'Wholesaler - Gaza', content: 'VitaXport is not just a supplier, but a true partner in overcoming crises and securing food with unprecedented quality.' },
-                    { name: 'Dr. Sarah Mahmoud', role: 'Relief Organization', content: 'Punctuality and high transparency in dealing made VitaXport our first choice in humanitarian projects.' },
-                    { name: 'Khaled Youssef', role: 'Carrefour Manager', content: 'The quality of products imported through them competes with international standards, we are proud of this Palestinian collaboration.' }
-                ]
             }
         }
     }

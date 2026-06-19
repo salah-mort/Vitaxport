@@ -47,7 +47,7 @@ export const CartSidebar = () => {
                         )}
                     >
                         {/* Header */}
-                        <div className="p-8 border-b border-border flex items-center justify-between">
+                        <div className="p-6 md:p-8 border-b border-border flex items-center justify-between">
                             <div className="flex items-center gap-4">
                                 <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
                                     <ShoppingBag size={24} />
@@ -66,7 +66,7 @@ export const CartSidebar = () => {
                         </div>
 
                         {/* Items List */}
-                        <div className="flex-1 overflow-y-auto p-8 space-y-6">
+                        <div className="flex-1 overflow-y-auto p-6 md:p-8 space-y-6">
                             {cartItems.length === 0 ? (
                                 <div className="h-full flex flex-col items-center justify-center text-center space-y-6">
                                     <div className="w-24 h-24 rounded-full bg-muted flex items-center justify-center text-muted-foreground/30">
@@ -112,14 +112,14 @@ export const CartSidebar = () => {
                                                 <div className="flex items-center bg-muted rounded-xl p-1">
                                                     <button
                                                         onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                                                        className="p-1.5 hover:bg-background rounded-lg transition-all"
+                                                        className="p-3 hover:bg-background rounded-lg transition-all"
                                                     >
                                                         <Minus size={14} />
                                                     </button>
-                                                    <span className="w-8 text-center font-bold text-sm">{item.quantity}</span>
+                                                    <span className="w-10 text-center font-bold text-sm">{item.quantity}</span>
                                                     <button
                                                         onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                                                        className="p-1.5 hover:bg-background rounded-lg transition-all"
+                                                        className="p-3 hover:bg-background rounded-lg transition-all"
                                                     >
                                                         <Plus size={14} />
                                                     </button>
@@ -133,7 +133,7 @@ export const CartSidebar = () => {
 
                         {/* Footer */}
                         {cartItems.length > 0 && (
-                            <div className="p-8 border-t border-border bg-card/50 backdrop-blur-xl">
+                            <div className="p-6 md:p-8 border-t border-border bg-card/50 backdrop-blur-xl">
                                 <div className="flex items-center justify-between mb-8">
                                     <span className="text-muted-foreground font-bold">{t('cart.total')}</span>
                                     <span className="text-3xl font-black tracking-tighter text-primary">

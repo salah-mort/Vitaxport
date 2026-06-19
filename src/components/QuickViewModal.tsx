@@ -44,7 +44,7 @@ export const QuickViewModal = ({ product, onClose, onAddToCart }: QuickViewModal
                         initial={{ opacity: 0, scale: 0.9, y: 20 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.9, y: 20 }}
-                        className="relative w-full max-w-5xl bg-background rounded-[3rem] overflow-hidden shadow-2xl border border-border flex flex-col md:flex-row"
+                        className="relative w-full max-w-5xl bg-background rounded-2xl md:rounded-[3rem] overflow-hidden shadow-2xl border border-border flex flex-col md:flex-row"
                     >
                         {/* Close Button */}
                         <button
@@ -81,7 +81,7 @@ export const QuickViewModal = ({ product, onClose, onAddToCart }: QuickViewModal
                                 </span>
                             </div>
 
-                            <h2 className="text-4xl md:text-5xl font-black mb-6 tracking-tight leading-none">
+                            <h2 className="text-3xl md:text-4xl lg:text-5xl font-black mb-6 tracking-tight leading-none">
                                 {product.name}
                             </h2>
 

@@ -7,7 +7,7 @@ export const Testimonials = () => {
     const items = t('testimonials.items', { returnObjects: true }) as { name: string, role: string, content: string }[];
 
     return (
-        <section className="py-32 px-6 relative overflow-hidden bg-muted/30">
+        <section className="py-16 md:py-20 lg:py-32 px-6 relative overflow-hidden bg-muted/30">
             {/* Background Decorations */}
             <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-primary/5 blur-[120px] rounded-full -translate-y-1/2" />
 
@@ -27,7 +27,7 @@ export const Testimonials = () => {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: 0.1 }}
-                        className="text-5xl md:text-7xl font-black mb-8 tracking-tighter leading-none"
+                        className="text-4xl md:text-5xl lg:text-7xl font-black mb-8 tracking-tighter leading-none"
                     >
                         {t('testimonials.title')} <br />
                         <span className="text-primary">{t('testimonials.highlight')}</span>
@@ -43,7 +43,7 @@ export const Testimonials = () => {
                             viewport={{ once: true }}
                             transition={{ delay: index * 0.1 }}
                             whileHover={{ y: -10 }}
-                            className="bg-card p-10 rounded-[3rem] border border-border shadow-sm hover:shadow-2xl hover:border-primary/20 transition-all duration-500 relative group"
+                            className="bg-card p-6 md:p-10 rounded-2xl md:rounded-[3rem] border border-border shadow-sm hover:shadow-2xl hover:border-primary/20 transition-all duration-500 relative group"
                         >
                             <div className="absolute top-8 right-8 text-primary/10 group-hover:text-primary/20 transition-colors">
                                 <Quote size={60} />
@@ -55,7 +55,7 @@ export const Testimonials = () => {
                                 ))}
                             </div>
 
-                            <p className="text-xl font-medium leading-relaxed mb-10 italic text-muted-foreground">
+                            <p className="text-lg md:text-xl font-medium leading-relaxed mb-10 italic text-muted-foreground">
                                 "{item.content}"
                             </p>
 

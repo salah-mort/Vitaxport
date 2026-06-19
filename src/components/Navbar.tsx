@@ -33,7 +33,7 @@ export const Navbar = () => {
         { name: t('nav.home'), href: '/' },
         { name: t('nav.story'), href: '/story' },
         { name: t('nav.shop'), href: '/shop' },
-        { name: t('nav.services'), href: '/#services' },
+        { name: t('nav.services'), href: '/#solution' },
         { name: t('nav.contact'), href: '/#contact' },
     ];
 
@@ -109,12 +109,11 @@ export const Navbar = () => {
                         className="flex items-center gap-3 cursor-pointer group"
                     >
                         <div className="relative">
-                            <div className="w-12 h-12 rounded-2xl flex items-center justify-center overflow-hidden group-hover:scale-110 transition-all duration-500 relative">
+                            <div className="w-12 h-12 rounded-2xl flex items-center justify-center overflow-hidden group-hover:scale-110 transition-all duration-500 relative bg-white/10 p-1.5">
                                 <img
                                     src="/logo.jpeg"
                                     alt="VitaXport"
-                                    className="w-full h-full object-contain scale-150 translate-y-[-15%]"
-                                    style={{ filter: 'drop-shadow(0 2px 8px rgba(16, 185, 129, 0.15))' }}
+                                    className="w-full h-full object-contain drop-shadow-sm"
                                 />
                             </div>
                             <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-primary rounded-full border-2 border-background animate-pulse" />
@@ -135,29 +134,29 @@ export const Navbar = () => {
                     {navLinks.map((link, idx) => {
                         const active = isLinkActive(link.href);
                         return (
-                            <Link key={link.name} href={link.href}>
-                                <motion.a
-                                    initial={{ opacity: 0, y: -5 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: idx * 0.05 }}
-                                    onClick={(e) => handleNavLinkClick(e, link.href)}
-                                    className={cn(
-                                        "px-6 py-2.5 rounded-xl text-sm font-black transition-all cursor-pointer relative z-10",
-                                        active
-                                            ? "text-primary-foreground"
-                                            : "text-muted-foreground hover:text-foreground"
-                                    )}
-                                >
-                                    <span className="relative z-10">{link.name}</span>
-                                    {active && (
-                                        <motion.div
-                                            layoutId="nav-pill"
-                                            transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-                                            className="absolute inset-0 bg-primary rounded-xl shadow-lg shadow-primary/25"
-                                        />
-                                    )}
-                                </motion.a>
-                            </Link>
+                            <motion.a
+                                key={link.name}
+                                href={link.href}
+                                onClick={(e) => handleNavLinkClick(e, link.href)}
+                                initial={{ opacity: 0, y: -5 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: idx * 0.05 }}
+                                className={cn(
+                                    "px-6 py-2.5 rounded-xl text-sm font-black transition-all cursor-pointer relative z-10 inline-block",
+                                    active
+                                        ? "text-primary-foreground"
+                                        : "text-muted-foreground hover:text-foreground"
+                                )}
+                            >
+                                <span className="relative z-10">{link.name}</span>
+                                {active && (
+                                    <motion.div
+                                        layoutId="nav-pill"
+                                        transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                                        className="absolute inset-0 bg-primary rounded-xl shadow-lg shadow-primary/25"
+                                    />
+                                )}
+                            </motion.a>
                         );
                     })}
                 </div>
@@ -167,7 +166,7 @@ export const Navbar = () => {
                     <div className="flex items-center gap-1.5 bg-card/30 backdrop-blur-md rounded-2xl p-1.5 border border-border/50 ring-1 ring-border shadow-sm">
                         <button
                             onClick={() => setIsCartOpen(true)}
-                            className="p-2.5 rounded-xl hover:bg-muted transition-all relative group overflow-hidden"
+                            className="hidden md:flex p-3 rounded-xl hover:bg-muted transition-all relative group overflow-hidden"
                         >
                             <ShoppingCart size={18} className="group-hover:scale-110 transition-transform relative z-10" />
                             {totalCount > 0 && (
@@ -182,7 +181,7 @@ export const Navbar = () => {
 
                         <button
                             onClick={toggleTheme}
-                            className="p-2.5 rounded-xl hover:bg-muted transition-all group relative overflow-hidden"
+                            className="hidden md:flex p-3 rounded-xl hover:bg-muted transition-all group relative overflow-hidden"
                             title={resolvedTheme === 'dark' ? "Switch to Light Mode" : "Switch to Dark Mode"}
                         >
                             {resolvedTheme === 'dark' ?
@@ -194,7 +193,7 @@ export const Navbar = () => {
 
                         <button
                             onClick={toggleLanguage}
-                            className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl hover:bg-muted transition-all text-[11px] font-black group relative overflow-hidden"
+                            className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl hover:bg-muted transition-all text-[11px] font-black group relative overflow-hidden"
                         >
                             <Globe size={16} className="text-primary group-hover:rotate-12 transition-transform relative z-10" />
                             <span className="relative z-10">{language === 'ar' ? 'English' : 'العربية'}</span>
@@ -231,43 +230,53 @@ export const Navbar = () => {
                                             animate={{ opacity: 1, x: 0 }}
                                             transition={{ delay: idx * 0.05 }}
                                         >
-                                            <Link href={link.href}>
-                                                <a
-                                                    onClick={(e) => handleNavLinkClick(e, link.href)}
-                                                    className={cn(
-                                                        "text-xl font-black p-6 rounded-3xl flex items-center justify-between group transition-all",
-                                                        active ? "bg-primary text-white" : "hover:bg-muted"
-                                                    )}
-                                                >
-                                                    {link.name}
-                                                    <div className={cn(
-                                                        "w-10 h-10 rounded-2xl flex items-center justify-center transition-all",
-                                                        active ? "bg-white/20" : "bg-primary/10 group-hover:bg-primary/20"
-                                                    )}>
-                                                        <Globe size={16} />
-                                                    </div>
-                                                </a>
-                                            </Link>
+                            <Link
+                                key={link.name}
+                                href={link.href}
+                                onClick={(e) => handleNavLinkClick(e, link.href)}
+                                className={cn(
+                                    "text-xl font-black p-6 rounded-3xl flex items-center justify-between group transition-all no-underline",
+                                    active ? "bg-primary text-white" : "hover:bg-muted text-foreground"
+                                )}
+                            >
+                                {link.name}
+                                <div className={cn(
+                                    "w-10 h-10 rounded-2xl flex items-center justify-center transition-all",
+                                    active ? "bg-white/20" : "bg-primary/10 group-hover:bg-primary/20"
+                                )}>
+                                    <Globe size={16} />
+                                </div>
+                            </Link>
                                         </motion.div>
                                     );
                                 })}
                             </div>
 
                             {/* Mobile Utilities */}
-                            <div className="mt-4 grid grid-cols-2 gap-3">
+                            <div className="mt-4 grid grid-cols-3 gap-3">
+                                <button
+                                    onClick={() => { setIsCartOpen(true); setIsMobileMenuOpen(false); }}
+                                    className="p-5 rounded-3xl bg-card border border-border font-black flex items-center justify-center gap-3 relative"
+                                >
+                                    <ShoppingCart size={18} />
+                                    {totalCount > 0 && (
+                                        <span className="min-w-[20px] h-[20px] px-1 bg-primary text-white text-[10px] font-black rounded-full flex items-center justify-center absolute -top-1 -right-1">
+                                            {totalCount}
+                                        </span>
+                                    )}
+                                </button>
                                 <button
                                     onClick={toggleLanguage}
                                     className="p-5 rounded-3xl bg-card border border-border font-black flex items-center justify-center gap-3"
                                 >
                                     <Globe size={18} />
-                                    {language === 'ar' ? 'English' : 'العربية'}
+                                    {language === 'ar' ? 'EN' : 'AR'}
                                 </button>
                                 <button
                                     onClick={toggleTheme}
                                     className="p-5 rounded-3xl bg-card border border-border font-black flex items-center justify-center gap-3"
                                 >
                                     {resolvedTheme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-                                    {resolvedTheme === 'dark' ? 'Light' : 'Dark'}
                                 </button>
                             </div>
                         </div>
