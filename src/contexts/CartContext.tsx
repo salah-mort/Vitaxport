@@ -1,24 +1,59 @@
 import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
 
+/**
+ * Only identity is persisted — never the translated name. Storing the display
+ * name would freeze it in whichever language was active when the item was added,
+ * so an Arabic cart would keep showing English product names after a switch.
+ */
 export interface CartItem {
     id: number;
-    name: string;
-    price: string;
+    slug: string;
     image: string;
     quantity: number;
 }
 
+export type CartInput = Omit<CartItem, 'quantity'>;
+
 interface CartContextType {
     cartItems: CartItem[];
-    addToCart: (product: any) => void;
+    addToCart: (product: CartInput) => void;
     removeFromCart: (productId: number) => void;
     updateQuantity: (productId: number, quantity: number) => void;
     clearCart: () => void;
     totalCount: number;
-    totalPrice: number;
     isCartOpen: boolean;
     setIsCartOpen: (open: boolean) => void;
 }
+
+const STORAGE_KEY = 'cart';
+
+const isCartItem = (v: unknown): v is CartItem => {
+    if (typeof v !== 'object' || v === null) return false;
+    const o = v as Record<string, unknown>;
+    return (
+        typeof o.id === 'number' &&
+        typeof o.slug === 'string' &&
+        typeof o.image === 'string' &&
+        typeof o.quantity === 'number'
+    );
+};
+
+/**
+ * Corrupt or outdated storage must never take the app down: a bad value here
+ * used to throw during the very first render and leave a blank page that
+ * survived every reload, because the bad value stayed in localStorage.
+ */
+const readStoredCart = (): CartItem[] => {
+    try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (!stored) return [];
+        const parsed: unknown = JSON.parse(stored);
+        if (!Array.isArray(parsed)) return [];
+        return parsed.filter(isCartItem);
+    } catch {
+        return [];
+    }
+};
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
@@ -31,22 +66,22 @@ export const useCart = () => {
 };
 
 export const CartProvider = ({ children }: { children: ReactNode }) => {
-    const [cartItems, setCartItems] = useState<CartItem[]>(() => {
-        const stored = localStorage.getItem('cart');
-        return stored ? JSON.parse(stored) : [];
-    });
-
+    const [cartItems, setCartItems] = useState<CartItem[]>(readStoredCart);
     const [isCartOpen, setIsCartOpen] = useState(false);
 
     useEffect(() => {
-        localStorage.setItem('cart', JSON.stringify(cartItems));
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(cartItems));
+        } catch {
+            // Private-mode or quota errors must not break the cart in memory.
+        }
     }, [cartItems]);
 
-    const addToCart = (product: any) => {
-        setCartItems(prev => {
-            const existing = prev.find(item => item.id === product.id);
+    const addToCart = (product: CartInput) => {
+        setCartItems((prev) => {
+            const existing = prev.find((item) => item.id === product.id);
             if (existing) {
-                return prev.map(item =>
+                return prev.map((item) =>
                     item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
                 );
             }
@@ -55,29 +90,19 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     };
 
     const removeFromCart = (productId: number) => {
-        setCartItems(prev => prev.filter(item => item.id !== productId));
+        setCartItems((prev) => prev.filter((item) => item.id !== productId));
     };
 
     const updateQuantity = (productId: number, quantity: number) => {
         if (quantity < 1) return;
-        setCartItems(prev =>
-            prev.map(item => (item.id === productId ? { ...item, quantity } : item))
+        setCartItems((prev) =>
+            prev.map((item) => (item.id === productId ? { ...item, quantity } : item))
         );
     };
 
     const clearCart = () => setCartItems([]);
 
     const totalCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
-
-    // Helper to parse price string like "15.99 $" to number
-    const parsePrice = (priceStr: string) => {
-        return parseFloat(priceStr.replace(/[^0-9.]/g, '')) || 0;
-    };
-
-    const totalPrice = cartItems.reduce(
-        (sum, item) => sum + parsePrice(item.price) * item.quantity,
-        0
-    );
 
     return (
         <CartContext.Provider
@@ -88,7 +113,6 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
                 updateQuantity,
                 clearCart,
                 totalCount,
-                totalPrice,
                 isCartOpen,
                 setIsCartOpen,
             }}

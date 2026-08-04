@@ -146,19 +146,14 @@ const resources = {
                 success_desc: 'سنرد عليك في أقرب وقت ممكن.'
             },
             shop: {
-                title: 'تسوق الجودة',
-                desc: 'اكتشف أجود المنتجات الغذائية المختارة بعناية من غزة وإليها.',
+                title: 'بهارات وتوابل',
+                desc: 'تشكيلة بهارات وتوابل ومكسبات طعام مستوردة من المنشأ مباشرة، لتجار الجملة والمصانع والمطاعم.',
                 search: 'ابحث عن منتج...',
-                filter: 'الكل',
-                buy: 'إضافة للسلة',
-                categories: ['الكل', 'البقوليات', 'المعلبات', 'الزيوت', 'التمور'],
-                products: [
-                    { name: 'زيت زيتون بكر فائق', category: 'الزيوت', badge: 'الأكثر مبيعاً', desc: 'زيت زيتون فلسطيني أصلي، معصور على البارد، يتميز بنكهة غنية وجودة استثنائية من مزارعنا.' },
-                    { name: 'تمر مدجول فاخر', category: 'التمور', badge: 'جديد', desc: 'تمور مدجول ملكية ضخمة، طبيعية 100% بدون إضافات، غنية بالطاقة والمعادن.' },
-                    { name: 'فول مدمس درجة أولى', category: 'البقوليات', desc: 'بقوليات مختارة بعناية لسهولة الطبخ وضمان أفضل مذاق لمائدتكم.' },
-                    { name: 'حمص حب فاخر', category: 'البقوليات', desc: 'حمص عالي الجودة، مثالي للتحضير المنزلي والمطاعم، غني بالبروتين النباتي.' },
-                    { name: 'زعتر فلسطيني أصلي', category: 'بهارات', badge: 'عضوي', desc: 'خلطة الزعتر الفلسطيني التقليدية مع السمسم والسماق، طعم لا يُنسى.' }
-                ],
+                filter: 'تصفية',
+                all: 'الكل',
+                buy: 'إضافة للطلب',
+                price_on_request: 'السعر عند الطلب',
+                count_label: 'صنف',
                 empty: {
                     title: 'لا توجد منتجات حالياً',
                     desc: 'جرب اختيار فئة أخرى أو تأكد من كتابة اسم المنتج بشكل صحيح.',
@@ -209,8 +204,10 @@ const resources = {
                 total: 'المجموع الإجمالي',
                 items: 'منتجات',
                 remove: 'حذف',
+                close: 'إغلاق السلة',
+                quote_note: 'أرسل قائمة طلبك عبر واتساب وسنرد بعرض سعر شامل الشحن خلال 24 ساعة.',
                 continue: 'متابعة التسوق',
-                checkout_msg: 'مرحباً فيتاكسبورت، أود طلب المنتجات التالية:'
+                checkout_msg: 'مرحباً فيتاكسبورت، أود طلب عرض سعر للأصناف التالية:'
             }
         }
     },
@@ -358,19 +355,14 @@ const resources = {
                 success_desc: 'We will get back to you as soon as possible.'
             },
             shop: {
-                title: 'Shop Quality',
-                desc: 'Discover the finest food products carefully selected from and to Gaza.',
+                title: 'Herbs & Spices',
+                desc: 'A range of spices, herbs and flavour enhancers imported direct from origin — for wholesalers, factories and restaurants.',
                 search: 'Search for product...',
-                filter: 'All',
-                buy: 'Add to Cart',
-                categories: ['All', 'Legumes', 'Canned Goods', 'Oils', 'Dates'],
-                products: [
-                    { name: 'Extra Virgin Olive Oil', category: 'Oils', badge: 'Best Seller', desc: 'Authentic Palestinian olive oil, cold-pressed, featuring a rich flavor and exceptional quality from our farms.' },
-                    { name: 'Premium Medjool Dates', category: 'Dates', badge: 'New', desc: 'Royal Medjool dates, large and 100% natural with no additives, rich in energy and minerals.' },
-                    { name: 'First Class Fava Beans', category: 'Legumes', desc: 'Carefully selected legumes for easy cooking and ensuring the best taste for your table.' },
-                    { name: 'Premium Chickpeas', category: 'Legumes', desc: 'High-quality chickpeas, perfect for home preparation and restaurants, rich in plant protein.' },
-                    { name: 'Original Palestinian Zaatar', category: 'Spices', badge: 'Organic', desc: 'Traditional Palestinian thyme mix with sesame and sumac, an unforgettable taste.' }
-                ],
+                filter: 'Filter',
+                all: 'All',
+                buy: 'Add to Order',
+                price_on_request: 'Price on request',
+                count_label: 'items',
                 empty: {
                     title: 'No products found',
                     desc: 'Try another category or make sure the product name is spelled correctly.',
@@ -421,8 +413,10 @@ const resources = {
                 total: 'Total Amount',
                 items: 'items',
                 remove: 'Remove',
+                close: 'Close cart',
+                quote_note: 'Send your list over WhatsApp and we will reply with a quote including shipping within 24 hours.',
                 continue: 'Continue Shopping',
-                checkout_msg: 'Hello VitaXport, I would like to order the following products:'
+                checkout_msg: 'Hello VitaXport, I would like a quote for the following items:'
             }
         }
     }

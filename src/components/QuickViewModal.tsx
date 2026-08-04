@@ -1,18 +1,8 @@
-import { motion, AnimatePresence } from 'framer-motion';
+import { useEffect } from 'react';
+import { motion } from 'framer-motion';
 import { X, ShoppingBag, CheckCircle2 } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
-import { cn } from '../lib/utils';
-
-interface Product {
-    id: number;
-    name: string;
-    price: string;
-    image: string;
-    category: string;
-    desc?: string;
-    badge?: string;
-    color: string;
-}
+import { useLanguage } from '../contexts/LanguageContext';
+import { BADGES, type Product } from '../data/products';
 
 interface QuickViewModalProps {
     product: Product | null;
@@ -21,103 +11,106 @@ interface QuickViewModalProps {
 }
 
 export const QuickViewModal = ({ product, onClose, onAddToCart }: QuickViewModalProps) => {
-    const { t, i18n } = useTranslation();
-    const isRtl = i18n.language === 'ar';
+    const { t, language } = useLanguage();
 
-    if (!product) return null;
+    useEffect(() => {
+        if (!product) return;
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') onClose();
+        };
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        window.addEventListener('keydown', onKeyDown);
+        return () => {
+            document.body.style.overflow = previousOverflow;
+            window.removeEventListener('keydown', onKeyDown);
+        };
+    }, [product, onClose]);
 
     return (
-        <AnimatePresence>
+        /* No AnimatePresence — see CartSidebar: its exit never completes here, which
+         * would leave the modal permanently on screen. */
+        <>
             {product && (
                 <div className="fixed inset-0 z-[2000] flex items-center justify-center p-4 md:p-6">
-                    {/* Backdrop */}
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
+                    <div
                         onClick={onClose}
                         className="absolute inset-0 bg-black/80 backdrop-blur-md"
                     />
 
-                    {/* Modal Content */}
                     <motion.div
-                        initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label={product.name[language]}
+                        initial={{ opacity: 0, scale: 0.94, y: 16 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
-                        exit={{ opacity: 0, scale: 0.9, y: 20 }}
-                        className="relative w-full max-w-5xl bg-background rounded-2xl md:rounded-[3rem] overflow-hidden shadow-2xl border border-border flex flex-col md:flex-row"
+                        className="relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-[2rem] border border-border bg-background shadow-2xl md:flex-row"
                     >
-                        {/* Close Button */}
                         <button
                             onClick={onClose}
-                            className="absolute top-6 right-6 z-10 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white md:text-foreground md:bg-muted md:hover:bg-muted/80 backdrop-blur-md transition-all"
+                            aria-label={t('cart.close')}
+                            className="absolute end-5 top-5 z-10 rounded-full bg-black/40 p-2.5 text-white backdrop-blur-md transition-all hover:bg-black/60 md:bg-muted md:text-foreground md:hover:bg-muted/80"
                         >
-                            <X size={24} />
+                            <X size={20} />
                         </button>
 
-                        {/* Image Section */}
-                        <div className="md:w-1/2 h-[300px] md:h-auto relative bg-muted self-stretch">
+                        <div className="relative h-[240px] shrink-0 bg-muted md:h-auto md:w-1/2">
                             <img
-                                src={product.image}
-                                alt={product.name}
-                                className="w-full h-full object-cover"
+                                src={`/shop/${product.slug}.jpg`}
+                                alt={product.name[language]}
+                                width={900}
+                                height={900}
+                                className="h-full w-full object-cover"
                             />
                             {product.badge && (
-                                <div className="absolute top-8 left-8 px-4 py-2 rounded-full bg-primary text-white text-xs font-black uppercase tracking-widest shadow-lg">
-                                    {product.badge}
+                                <div className="absolute start-6 top-6 rounded-full bg-primary px-4 py-2 text-[10px] font-black uppercase tracking-widest text-white shadow-lg">
+                                    {BADGES[product.badge][language]}
                                 </div>
                             )}
                         </div>
 
-                        {/* Info Section */}
-                        <div className="md:w-1/2 p-8 md:p-14 flex flex-col justify-center">
-                            <div className="flex items-center gap-2 mb-6">
-                                <span className={cn(
-                                    "px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border",
-                                    product.color === 'primary' ? "bg-primary/10 text-primary border-primary/20" :
-                                        product.color === 'secondary' ? "bg-secondary/10 text-secondary border-secondary/20" :
-                                            "bg-accent/10 text-accent border-accent/20"
-                                )}>
-                                    {product.category}
+                        <div className="flex flex-col justify-center overflow-y-auto p-8 text-start md:w-1/2 md:p-12">
+                            {product.origin && (
+                                <span className="mb-5 w-fit rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1.5 text-[10px] font-black uppercase tracking-widest text-primary">
+                                    {product.origin[language]}
                                 </span>
-                            </div>
+                            )}
 
-                            <h2 className="text-3xl md:text-4xl lg:text-5xl font-black mb-6 tracking-tight leading-none">
-                                {product.name}
+                            <h2 className="mb-5 text-2xl font-black leading-[1.4] md:text-4xl">
+                                {product.name[language]}
                             </h2>
 
-                            <div className="text-4xl font-black text-primary mb-8 tracking-tighter">
-                                {product.price}
-                            </div>
-
-                            <p className="text-xl text-muted-foreground font-medium leading-relaxed mb-10">
-                                {product.desc}
+                            <p className="mb-8 text-base font-medium leading-[2] text-muted-foreground md:text-lg">
+                                {product.desc[language]}
                             </p>
 
-                            <div className="space-y-4 mb-10">
+                            <div className="mb-8 space-y-3">
                                 <div className="flex items-center gap-3 text-sm font-bold text-muted-foreground">
-                                    <CheckCircle2 size={18} className="text-primary" />
-                                    {isRtl ? 'منتج طبيعي 100%' : '100% Natural Product'}
+                                    <CheckCircle2 size={17} className="shrink-0 text-primary" />
+                                    {language === 'ar' ? 'مستورد من المنشأ مباشرة' : 'Imported direct from origin'}
                                 </div>
                                 <div className="flex items-center gap-3 text-sm font-bold text-muted-foreground">
-                                    <CheckCircle2 size={18} className="text-primary" />
-                                    {isRtl ? 'جودة مستوردة فاخرة' : 'Premium Imported Quality'}
+                                    <CheckCircle2 size={17} className="shrink-0 text-primary" />
+                                    {language === 'ar' ? 'متوفر بكميات الجملة' : 'Available in wholesale quantities'}
                                 </div>
                             </div>
+
+                            <div className="mb-6 text-lg font-black text-primary">{t('shop.price_on_request')}</div>
 
                             <button
                                 onClick={() => {
                                     onAddToCart(product);
                                     onClose();
                                 }}
-                                className="w-full py-6 bg-primary text-white rounded-2xl font-black text-xl shadow-xl shadow-primary/20 hover:scale-[1.02] transition-all flex items-center justify-center gap-4 group"
+                                className="flex w-full items-center justify-center gap-3 rounded-2xl bg-primary py-5 text-lg font-black text-white shadow-xl shadow-primary/20 transition-all hover:scale-[1.02]"
                             >
-                                <ShoppingBag size={24} />
+                                <ShoppingBag size={20} />
                                 {t('shop.buy')}
                             </button>
                         </div>
                     </motion.div>
                 </div>
             )}
-        </AnimatePresence>
+        </>
     );
 };
