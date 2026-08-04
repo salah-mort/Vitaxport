@@ -1,129 +1,150 @@
-import { motion, AnimatePresence } from 'framer-motion';
+import { useEffect } from 'react';
+import { motion } from 'framer-motion';
 import { X, ShoppingBag, Trash2, Plus, Minus, ArrowRight } from 'lucide-react';
 import { useCart } from '../contexts/CartContext';
 import { useLanguage } from '../contexts/LanguageContext';
+import { PRODUCTS } from '../data/products';
 import { cn } from '../lib/utils';
 
 export const CartSidebar = () => {
-    const { cartItems, removeFromCart, updateQuantity, totalPrice, totalCount, isCartOpen, setIsCartOpen } = useCart();
+    const { cartItems, removeFromCart, updateQuantity, totalCount, isCartOpen, setIsCartOpen } = useCart();
     const { t, language } = useLanguage();
 
     const onClose = () => setIsCartOpen(false);
-
     const isRtl = language === 'ar';
 
-    const handleCheckout = () => {
-        const cartDetails = cartItems
-            .map(item => `- ${item.name} (${item.quantity}x)`)
-            .join('\n');
+    // Close on Escape and lock the page behind the panel while it is open.
+    useEffect(() => {
+        if (!isCartOpen) return;
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') setIsCartOpen(false);
+        };
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        window.addEventListener('keydown', onKeyDown);
+        return () => {
+            document.body.style.overflow = previousOverflow;
+            window.removeEventListener('keydown', onKeyDown);
+        };
+    }, [isCartOpen, setIsCartOpen]);
 
-        const message = `${t('cart.checkout_msg')}\n\n${cartDetails}\n\n${t('cart.total')}: ${totalPrice.toFixed(2)} $`;
-        const whatsappUrl = `https://wa.me/970599994455?text=${encodeURIComponent(message)}`;
-        window.open(whatsappUrl, '_blank');
+    const nameFor = (id: number) => PRODUCTS.find((p) => p.id === id)?.name[language] ?? '';
+
+    const handleCheckout = () => {
+        const lines = cartItems.map((item) => `- ${nameFor(item.id)} (${item.quantity}x)`).join('\n');
+        const message = `${t('cart.checkout_msg')}\n\n${lines}`;
+        window.open(`https://wa.me/970599994455?text=${encodeURIComponent(message)}`, '_blank');
     };
 
     return (
-        <AnimatePresence>
+        /*
+         * Deliberately not wrapped in AnimatePresence. Its exit never completes in this
+         * app, which left the panel mounted and on screen — the cart could not be closed
+         * by the X, by Escape, or by the backdrop. A plain conditional guarantees it
+         * unmounts; only the opening animation is kept.
+         */
+        <>
             {isCartOpen && (
                 <>
-                    {/* Backdrop */}
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
+                    <div
                         onClick={onClose}
-                        className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[1001]"
+                        className="fixed inset-0 z-[1001] bg-black/60 backdrop-blur-sm"
                     />
 
-                    {/* Sidebar */}
                     <motion.div
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label={t('cart.title')}
                         initial={{ x: isRtl ? '-100%' : '100%' }}
                         animate={{ x: 0 }}
-                        exit={{ x: isRtl ? '-100%' : '100%' }}
                         transition={{ type: 'spring', damping: 25, stiffness: 200 }}
                         className={cn(
-                            "fixed top-0 bottom-0 w-full max-w-md bg-white dark:bg-[#0c0f17] z-[1002] shadow-2xl flex flex-col",
-                            isRtl ? "left-0" : "right-0"
+                            'fixed top-0 bottom-0 z-[1002] flex w-full max-w-md flex-col bg-background shadow-2xl',
+                            isRtl ? 'left-0' : 'right-0'
                         )}
                     >
-                        {/* Header */}
-                        <div className="p-6 md:p-8 border-b border-border flex items-center justify-between">
+                        <div className="flex items-center justify-between border-b border-border p-6 md:p-8">
                             <div className="flex items-center gap-4">
-                                <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
-                                    <ShoppingBag size={24} />
+                                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+                                    <ShoppingBag size={22} />
                                 </div>
                                 <div>
-                                    <h2 className="text-2xl font-black tracking-tight">{t('cart.title')}</h2>
-                                    <p className="text-sm font-bold text-muted-foreground">{totalCount} {t('cart.items')}</p>
+                                    <h2 className="text-xl font-black leading-[1.4]">{t('cart.title')}</h2>
+                                    <p className="text-sm font-bold text-muted-foreground">
+                                        {totalCount} {t('shop.count_label')}
+                                    </p>
                                 </div>
                             </div>
                             <button
                                 onClick={onClose}
-                                className="p-3 rounded-2xl hover:bg-muted transition-all"
+                                aria-label={t('cart.close')}
+                                className="rounded-2xl p-3 transition-all hover:bg-muted"
                             >
-                                <X size={24} />
+                                <X size={22} />
                             </button>
                         </div>
 
-                        {/* Items List */}
-                        <div className="flex-1 overflow-y-auto p-6 md:p-8 space-y-6">
+                        <div className="flex-1 space-y-6 overflow-y-auto p-6 md:p-8">
                             {cartItems.length === 0 ? (
-                                <div className="h-full flex flex-col items-center justify-center text-center space-y-6">
-                                    <div className="w-24 h-24 rounded-full bg-muted flex items-center justify-center text-muted-foreground/30">
-                                        <ShoppingBag size={48} />
+                                <div className="flex h-full flex-col items-center justify-center space-y-6 text-center">
+                                    <div className="flex h-24 w-24 items-center justify-center rounded-full bg-muted text-muted-foreground/30">
+                                        <ShoppingBag size={44} />
                                     </div>
                                     <div>
-                                        <h3 className="text-xl font-black mb-2">{t('cart.empty')}</h3>
-                                        <button
-                                            onClick={onClose}
-                                            className="text-primary font-bold hover:underline"
-                                        >
+                                        <h3 className="mb-2 text-lg font-black leading-[1.5]">{t('cart.empty')}</h3>
+                                        <button onClick={onClose} className="font-bold text-primary hover:underline">
                                             {t('cart.continue')}
                                         </button>
                                     </div>
                                 </div>
                             ) : (
                                 cartItems.map((item) => (
-                                    <motion.div
-                                        key={item.id}
-                                        layout
-                                        initial={{ opacity: 0, y: 20 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        className="flex gap-6 group"
-                                    >
-                                        <div className="w-24 h-24 rounded-2xl overflow-hidden bg-muted shrink-0">
-                                            <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
+                                    <motion.div key={item.id} layout className="group flex gap-5">
+                                        <div className="h-24 w-24 shrink-0 overflow-hidden rounded-2xl bg-muted">
+                                            <img
+                                                src={item.image}
+                                                alt={nameFor(item.id)}
+                                                width={96}
+                                                height={96}
+                                                className="h-full w-full object-cover"
+                                            />
                                         </div>
-                                        <div className="flex-1 flex flex-col justify-between py-1">
+                                        <div className="flex flex-1 flex-col justify-between py-0.5">
                                             <div>
-                                                <div className="flex justify-between items-start gap-4">
-                                                    <h4 className="font-black text-lg leading-tight group-hover:text-primary transition-colors line-clamp-1">{item.name}</h4>
+                                                <div className="flex items-start justify-between gap-3">
+                                                    <h4 className="text-base font-black leading-[1.5]">
+                                                        {nameFor(item.id)}
+                                                    </h4>
                                                     <button
                                                         onClick={() => removeFromCart(item.id)}
-                                                        className="p-1.5 text-muted-foreground hover:text-destructive transition-colors"
+                                                        aria-label={`${t('cart.remove')} — ${nameFor(item.id)}`}
+                                                        className="shrink-0 p-1.5 text-muted-foreground transition-colors hover:text-destructive"
                                                     >
                                                         <Trash2 size={16} />
                                                     </button>
                                                 </div>
-                                                <p className="text-primary font-black mt-1">{item.price}</p>
+                                                <p className="mt-1 text-sm font-black text-primary">
+                                                    {t('shop.price_on_request')}
+                                                </p>
                                             </div>
 
-                                            <div className="flex items-center gap-4">
-                                                <div className="flex items-center bg-muted rounded-xl p-1">
-                                                    <button
-                                                        onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                                                        className="p-3 hover:bg-background rounded-lg transition-all"
-                                                    >
-                                                        <Minus size={14} />
-                                                    </button>
-                                                    <span className="w-10 text-center font-bold text-sm">{item.quantity}</span>
-                                                    <button
-                                                        onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                                                        className="p-3 hover:bg-background rounded-lg transition-all"
-                                                    >
-                                                        <Plus size={14} />
-                                                    </button>
-                                                </div>
+                                            <div className="flex items-center rounded-xl bg-muted p-1 w-fit">
+                                                <button
+                                                    onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                                                    aria-label="-"
+                                                    className="rounded-lg p-2.5 transition-all hover:bg-background disabled:opacity-40"
+                                                    disabled={item.quantity <= 1}
+                                                >
+                                                    <Minus size={14} />
+                                                </button>
+                                                <span className="w-10 text-center text-sm font-bold">{item.quantity}</span>
+                                                <button
+                                                    onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                                                    aria-label="+"
+                                                    className="rounded-lg p-2.5 transition-all hover:bg-background"
+                                                >
+                                                    <Plus size={14} />
+                                                </button>
                                             </div>
                                         </div>
                                     </motion.div>
@@ -131,27 +152,26 @@ export const CartSidebar = () => {
                             )}
                         </div>
 
-                        {/* Footer */}
                         {cartItems.length > 0 && (
-                            <div className="p-6 md:p-8 border-t border-border bg-card/50 backdrop-blur-xl">
-                                <div className="flex items-center justify-between mb-8">
-                                    <span className="text-muted-foreground font-bold">{t('cart.total')}</span>
-                                    <span className="text-3xl font-black tracking-tighter text-primary">
-                                        {totalPrice.toFixed(2)} $
-                                    </span>
-                                </div>
+                            <div className="border-t border-border bg-card/50 p-6 backdrop-blur-xl md:p-8">
+                                <p className="mb-6 text-sm font-medium leading-[1.9] text-muted-foreground">
+                                    {t('cart.quote_note')}
+                                </p>
                                 <button
                                     onClick={handleCheckout}
-                                    className="w-full py-6 bg-primary text-white rounded-[2rem] font-black text-lg shadow-xl shadow-primary/20 hover:scale-[1.02] transition-all flex items-center justify-center gap-3 group"
+                                    className="group flex w-full items-center justify-center gap-3 rounded-2xl bg-primary py-5 text-base font-black text-white shadow-xl shadow-primary/20 transition-all hover:scale-[1.02]"
                                 >
                                     {t('cart.checkout')}
-                                    <ArrowRight size={20} className={cn("transition-transform group-hover:translate-x-1", isRtl && "rotate-180 group-hover:-translate-x-1")} />
+                                    <ArrowRight
+                                        size={18}
+                                        className={cn('transition-transform group-hover:translate-x-1', isRtl && 'rotate-180 group-hover:-translate-x-1')}
+                                    />
                                 </button>
                             </div>
                         )}
                     </motion.div>
                 </>
             )}
-        </AnimatePresence>
+        </>
     );
 };

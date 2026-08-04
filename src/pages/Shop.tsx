@@ -1,33 +1,29 @@
-import { motion, AnimatePresence } from 'framer-motion';
-import { ShoppingBag, ChevronRight, Filter, Search, Sparkles } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { motion } from 'framer-motion';
+import { ShoppingBag, Filter, Search, Sparkles } from 'lucide-react';
 import { cn } from '../lib/utils';
-import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useLanguage } from '../contexts/LanguageContext';
 import { useCart } from '../contexts/CartContext';
 import { QuickViewModal } from '../components/QuickViewModal';
+import { ProductCard3D } from '../components/ProductCard3D';
+import { CATEGORIES, PRODUCTS, type CategoryKey, type Product } from '../data/products';
+
+/** 'all' is a UI-only pseudo-category; real ones come from the catalogue. */
+type Filterkey = CategoryKey | 'all';
 
 export const Shop = () => {
-    const { t, i18n } = useTranslation();
+    const { t, language } = useLanguage();
     const { addToCart, setIsCartOpen } = useCart();
-    const categories = t('shop.categories', { returnObjects: true }) as string[];
-    const transProducts = t('shop.products', { returnObjects: true }) as any[];
 
-    // Merge product data with translations
-    const products = [
-        { id: 1, price: '15.99 $', image: '/shop/oil.avif', color: 'primary' },
-        { id: 2, price: '12.50 $', image: '/shop/tammer.webp', color: 'secondary' },
-        { id: 3, price: '3.45 $', image: '/shop/fola.webp', color: 'accent' },
-        { id: 4, price: '2.90 $', image: '/shop/homase.png', color: 'primary' },
-        { id: 5, price: '5.00 $', image: '/shop/zatar.jpg', color: 'secondary' }
-    ].map((p, i) => ({ ...p, ...transProducts[i] }));
-
-    const [activeCategory, setActiveCategory] = useState(categories[0]);
+    // Stored as a stable key, never a translated label — otherwise switching
+    // language would leave the filter pointing at a string that no longer exists.
+    const [activeCategory, setActiveCategory] = useState<Filterkey>('all');
     const [searchQuery, setSearchQuery] = useState('');
     const [showToast, setShowToast] = useState(false);
-    const [selectedProduct, setSelectedProduct] = useState<any>(null);
+    const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
 
-    const handleAddToCart = (product: any) => {
-        addToCart(product);
+    const handleAddToCart = (product: Product) => {
+        addToCart({ id: product.id, slug: product.slug, image: `/shop/${product.slug}.jpg` });
         setShowToast(true);
         setTimeout(() => {
             setShowToast(false);
@@ -35,215 +31,149 @@ export const Shop = () => {
         }, 800);
     };
 
-    const filteredProducts = products.filter(p => {
-        const matchesCategory = activeCategory === categories[0] || p.category === activeCategory;
-        const matchesSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase());
-        return matchesCategory && matchesSearch;
-    });
+    const filteredProducts = useMemo(() => {
+        const q = searchQuery.trim().toLowerCase();
+        return PRODUCTS.filter((p) => {
+            const matchesCategory = activeCategory === 'all' || p.category === activeCategory;
+            if (!matchesCategory) return false;
+            if (!q) return true;
+            // Search both languages so a customer can paste either name.
+            return `${p.name.ar} ${p.name.en}`.toLowerCase().includes(q);
+        });
+    }, [activeCategory, searchQuery]);
+
+    const filters: { key: Filterkey; label: string }[] = [
+        { key: 'all', label: t('shop.all') },
+        ...CATEGORIES.map((c) => ({ key: c.key as Filterkey, label: c.label[language] })),
+    ];
 
     return (
-        <div className="pt-24 md:pt-32 lg:pt-40 pb-16 md:pb-20 lg:pb-32 px-6 min-h-screen bg-background transition-colors duration-500">
-            <div className="max-w-7xl mx-auto">
-                {/* Header Section */}
-                <div className="flex flex-col lg:flex-row items-end justify-between mb-10 md:mb-16 lg:mb-20 gap-12">
+        <div className="min-h-screen bg-background px-6 pt-24 pb-16 md:pt-32 md:pb-20 lg:pt-40 lg:pb-28">
+            <div className="mx-auto max-w-7xl">
+                {/* Header */}
+                <div className="mb-12 flex flex-col gap-10 lg:mb-16 lg:flex-row lg:items-end lg:justify-between">
                     <div className="max-w-2xl text-start">
                         <motion.div
-                            initial={{ opacity: 0, x: 20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 text-primary font-black uppercase tracking-widest text-[10px] mb-6 border border-primary/20"
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-[10px] font-black uppercase tracking-widest text-primary"
                         >
                             <Sparkles size={12} fill="currentColor" />
-                            {i18n.language === 'ar' ? 'المنتجات المميزة' : 'Featured Products'}
+                            {PRODUCTS.length} {t('shop.count_label')}
                         </motion.div>
                         <motion.h1
-                            initial={{ opacity: 0, y: 30 }}
+                            initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.1 }}
-                            className="text-5xl md:text-6xl lg:text-8xl font-black tracking-tight leading-none mb-6"
+                            transition={{ delay: 0.08 }}
+                            className="mb-6 text-4xl font-black leading-[1.35] md:text-6xl lg:text-7xl"
                         >
-                            {t('shop.title').split(' ')[0]} <span className="text-primary italic">{t('shop.title').split(' ').slice(1).join(' ')}</span>
+                            {t('shop.title')}
                         </motion.h1>
-                        <p className="text-xl text-muted-foreground font-medium border-s-4 border-primary/20 ps-6">
+                        <p className="border-s-4 border-primary/20 ps-6 text-lg font-medium leading-[1.9] text-muted-foreground">
                             {t('shop.desc')}
                         </p>
                     </div>
 
-                    <div className="relative group w-full lg:w-[400px]">
-                        <Search className="absolute ltr:right-6 rtl:left-6 top-1/2 -translate-y-1/2 text-muted-foreground group-focus-within:text-primary transition-colors" size={22} />
+                    <div className="group relative w-full lg:w-[380px]">
+                        <Search
+                            size={20}
+                            className="pointer-events-none absolute start-5 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-primary"
+                        />
                         <input
-                            type="text"
+                            type="search"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder={t('shop.search')}
-                            className="w-full ltr:pl-8 ltr:pr-16 rtl:pr-8 rtl:pl-16 py-6 rounded-[2rem] bg-card border border-border focus:border-primary/30 focus:ring-4 focus:ring-primary/5 outline-none transition-all font-bold text-lg shadow-sm"
+                            aria-label={t('shop.search')}
+                            className="w-full rounded-2xl border border-border bg-card py-4 pe-5 ps-14 text-base font-bold shadow-sm outline-none transition-all focus:border-primary/40 focus:ring-4 focus:ring-primary/10"
                         />
                     </div>
                 </div>
 
-                {/* Filters & Categories */}
-                <div className="flex flex-wrap items-center gap-4 mb-10 md:mb-16 lg:mb-20">
-                    <div className="flex items-center gap-3 px-6 py-4 bg-foreground text-background rounded-2xl shrink-0 shadow-xl">
-                        <Filter size={20} />
-                        <span className="text-sm font-black tracking-tight">{t('shop.filter')}</span>
+                {/* Filters */}
+                <div className="mb-10 flex flex-wrap items-center gap-3 lg:mb-14">
+                    <div className="flex shrink-0 items-center gap-2 rounded-xl bg-foreground px-4 py-3 text-background shadow-lg">
+                        <Filter size={16} />
+                        <span className="text-xs font-black">{t('shop.filter')}</span>
                     </div>
-                    <div className="flex items-center gap-3 overflow-x-auto pb-2 no-scrollbar">
-                        {categories.map((cat) => (
-                            <button
-                                key={cat}
-                                onClick={() => setActiveCategory(cat)}
-                                className={cn(
-                                    "px-8 py-4 rounded-2xl text-sm font-black transition-all shrink-0 border-2",
-                                    activeCategory === cat
-                                        ? "bg-primary border-primary text-white shadow-2xl shadow-primary/30 scale-105"
-                                        : "bg-card border-border hover:border-primary/30 text-muted-foreground hover:text-foreground"
-                                )}
-                            >
-                                {cat}
-                            </button>
-                        ))}
-                    </div>
+                    {filters.map((f) => (
+                        <button
+                            key={f.key}
+                            onClick={() => setActiveCategory(f.key)}
+                            aria-pressed={activeCategory === f.key}
+                            className={cn(
+                                'shrink-0 rounded-xl border-2 px-6 py-3 text-xs font-black transition-all',
+                                activeCategory === f.key
+                                    ? 'border-primary bg-primary text-white shadow-lg shadow-primary/25'
+                                    : 'border-border bg-card text-muted-foreground hover:border-primary/30 hover:text-foreground'
+                            )}
+                        >
+                            {f.label}
+                        </button>
+                    ))}
                 </div>
 
-                {/* Product Grid */}
-                <motion.div
-                    layout
-                    className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-10 md:gap-14"
-                >
-                    <AnimatePresence mode="popLayout">
-                        {filteredProducts.map((product, idx) => (
-                            <motion.div
-                                layout
-                                key={product.id}
-                                initial={{ opacity: 0, scale: 0.9 }}
-                                animate={{ opacity: 1, scale: 1 }}
-                                exit={{ opacity: 0, scale: 0.9 }}
-                                transition={{ delay: idx * 0.05 }}
-                                whileHover={{ y: -15 }}
-                                className="group relative text-start"
-                            >
-                                <div className="relative aspect-[4/5] rounded-2xl md:rounded-[3.5rem] overflow-hidden bg-card border border-border mb-8 group-hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.15)] transition-all duration-700">
-                                    <img
-                                        src={product.image}
-                                        alt={product.name}
-                                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000"
-                                    />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                {/* Grid */}
+                {/*
+                  * Rendered without AnimatePresence on purpose: wrapping these cards in it
+                  * left filtered-out items mounted at full opacity, so the grid never
+                  * actually narrowed. Correct filtering beats an exit animation.
+                  */}
+                <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                    {filteredProducts.map((product, idx) => (
+                        <motion.div
+                            key={`${activeCategory}-${product.id}`}
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.35, delay: Math.min(idx, 7) * 0.04 }}
+                            className="h-full"
+                        >
+                            <ProductCard3D
+                                product={product}
+                                index={idx}
+                                onQuickView={setSelectedProduct}
+                                onAddToCart={handleAddToCart}
+                            />
+                        </motion.div>
+                    ))}
+                </div>
 
-                                    {product.badge && (
-                                        <div className="absolute top-8 ltr:right-8 rtl:left-8 px-5 py-2 bg-background/90 backdrop-blur-xl rounded-2xl text-[10px] font-black uppercase tracking-widest shadow-2xl border border-white/10">
-                                            {product.badge}
-                                        </div>
-                                    )}
-
-                                    <div className="absolute inset-x-8 bottom-8 translate-y-20 group-hover:translate-y-0 transition-transform duration-500 ease-out">
-                                        <motion.button
-                                            whileHover={{ scale: 1.05 }}
-                                            whileTap={{ scale: 0.95 }}
-                                            onClick={() => handleAddToCart(product)}
-                                            className="w-full py-5 bg-white text-black rounded-[2rem] font-black flex items-center justify-center gap-3 shadow-3xl"
-                                        >
-                                            {t('shop.buy')}
-                                            <ShoppingBag size={20} />
-                                        </motion.button>
-                                    </div>
-                                </div>
-
-                                <div className="px-6 cursor-pointer" onClick={() => setSelectedProduct(product)}>
-                                    <div className="flex items-center gap-2 mb-3">
-                                        <div className={cn(
-                                            "w-2 h-2 rounded-full",
-                                            product.color === 'primary' ? "bg-primary" :
-                                                product.color === 'secondary' ? "bg-secondary" : "bg-accent"
-                                        )} />
-                                        <span className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">{product.category}</span>
-                                    </div>
-                                    <h3 className="text-2xl font-black mb-3 group-hover:text-primary transition-colors tracking-tight">{product.name}</h3>
-                                    <div className="flex items-center justify-between">
-                                        <div className="text-3xl font-black text-primary/80 tracking-tighter ltr:font-sans">{product.price}</div>
-                                        <div className="w-10 h-10 rounded-full border border-border flex items-center justify-center group-hover:bg-primary group-hover:border-primary group-hover:text-white transition-all cursor-pointer">
-                                            <ChevronRight size={20} className="rtl:rotate-180" />
-                                        </div>
-                                    </div>
-                                </div>
-                            </motion.div>
-                        ))}
-                    </AnimatePresence>
-                </motion.div>
-
-                {/* Empty State */}
+                {/* Empty state */}
                 {filteredProducts.length === 0 && (
                     <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
-                        className="text-center py-16 md:py-24 lg:py-40 bg-card rounded-2xl md:rounded-[4rem] border-2 border-dashed border-border mt-10"
+                        className="mt-6 rounded-[2rem] border-2 border-dashed border-border bg-card py-20 text-center md:py-28"
                     >
-                        <div className="text-8xl mb-10 animate-bounce">🏜️</div>
-                        <h3 className="text-4xl font-black mb-4 tracking-tight">{t('shop.empty.title')}</h3>
-                        <p className="text-xl text-muted-foreground font-medium max-w-sm mx-auto">{t('shop.empty.desc')}</p>
+                        <div className="mb-8 text-7xl">🏜️</div>
+                        <h3 className="mb-4 text-3xl font-black leading-[1.4]">{t('shop.empty.title')}</h3>
+                        <p className="mx-auto max-w-sm text-lg font-medium leading-[1.9] text-muted-foreground">
+                            {t('shop.empty.desc')}
+                        </p>
                         <button
-                            onClick={() => { setActiveCategory(categories[0]); setSearchQuery(''); }}
-                            className="mt-10 px-10 py-4 bg-primary text-white rounded-2xl font-black shadow-xl"
+                            onClick={() => {
+                                setActiveCategory('all');
+                                setSearchQuery('');
+                            }}
+                            className="mt-10 rounded-2xl bg-primary px-10 py-4 font-black text-white shadow-xl"
                         >
                             {t('shop.empty.reset')}
                         </button>
                     </motion.div>
                 )}
-                {/* Social Section */}
-                <motion.div
-                    initial={{ opacity: 0, y: 40 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    className="mt-16 md:mt-24 lg:mt-32 p-8 md:p-12 lg:p-20 rounded-2xl md:rounded-[4rem] bg-foreground text-background relative overflow-hidden group"
-                >
-                    <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/20 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2" />
 
-                    <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-12">
-                        <div className="max-w-xl text-center md:text-start">
-                            <h2 className="text-4xl md:text-6xl font-black mb-6 tracking-tight leading-none">
-                                {i18n.language === 'ar' ? 'تابعونا لتصلكم أحدث العروض!' : 'Follow us for the latest offers!'}
-                            </h2>
-                            <p className="text-xl opacity-60 font-medium"> @vitaxport </p>
-                        </div>
-
-                        <div className="flex flex-wrap justify-center gap-6">
-                            {[
-                                { name: 'Facebook', href: 'https://facebook.com/vitaxport' },
-                                { name: 'Instagram', href: 'https://instagram.com/vitaxport' },
-                                { name: 'Twitter', href: 'https://twitter.com/vitaxport' },
-                                { name: 'LinkedIn', href: 'https://linkedin.com/company/vitaxport' }
-                            ].map((social) => (
-                                <motion.a
-                                    key={social.name}
-                                    href={social.href}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    whileHover={{ scale: 1.05 }}
-                                    whileTap={{ scale: 0.95 }}
-                                    className="px-8 py-4 bg-white/10 hover:bg-white text-white hover:text-black rounded-2xl font-black transition-all border border-white/10"
-                                >
-                                    {social.name}
-                                </motion.a>
-                            ))}
-                        </div>
-                    </div>
-                </motion.div>
-
-                {/* Toast Notification */}
-                <AnimatePresence>
-                    {showToast && (
-                        <motion.div
-                            initial={{ opacity: 0, y: 50, scale: 0.8 }}
-                            animate={{ opacity: 1, y: 0, scale: 1 }}
-                            exit={{ opacity: 0, scale: 0.8, transition: { duration: 0.2 } }}
-                            className="fixed bottom-12 left-1/2 -translate-x-1/2 z-[100] px-8 py-4 bg-primary text-white rounded-2xl font-black shadow-2xl flex items-center gap-3 backdrop-blur-xl border border-white/20"
-                        >
-                            <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
-                                <ShoppingBag size={16} />
-                            </div>
-                            {i18n.language === 'ar' ? 'تمت الإضافة للسلة!' : 'Added to cart!'}
-                        </motion.div>
-                    )}
-                </AnimatePresence>
+                {/* Toast */}
+                {showToast && (
+                    <motion.div
+                        role="status"
+                        initial={{ opacity: 0, y: 40, scale: 0.9 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        className="fixed bottom-10 left-1/2 z-[100] flex -translate-x-1/2 items-center gap-3 rounded-2xl border border-white/20 bg-primary px-7 py-4 font-black text-white shadow-2xl"
+                    >
+                        <ShoppingBag size={18} />
+                        {language === 'ar' ? 'تمت الإضافة للطلب!' : 'Added to your order!'}
+                    </motion.div>
+                )}
 
                 <QuickViewModal
                     product={selectedProduct}
@@ -254,4 +184,3 @@ export const Shop = () => {
         </div>
     );
 };
-
