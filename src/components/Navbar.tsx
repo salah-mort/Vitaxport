@@ -14,7 +14,7 @@ export const Navbar = () => {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [activeHash, setActiveHash] = useState('');
-    const [location] = useLocation();
+    const [location, navigate] = useLocation();
 
     useEffect(() => {
         if (location !== '/') {
@@ -33,6 +33,7 @@ export const Navbar = () => {
         { name: t('nav.home'), href: '/' },
         { name: t('nav.story'), href: '/story' },
         { name: t('nav.shop'), href: '/shop' },
+        { name: t('nav.showcase'), href: '/showcase' },
         { name: t('nav.services'), href: '/#solution' },
         { name: t('nav.contact'), href: '/#contact' },
     ];
@@ -59,8 +60,8 @@ export const Navbar = () => {
             const targetId = href.split('#')[1];
 
             if (location !== '/') {
-                // If not on home page, navigate to home with hash
-                window.location.href = href;
+                // If not on home page, navigate to home with hash via SPA routing (no full reload)
+                navigate(href);
                 return;
             }
 
@@ -166,6 +167,7 @@ export const Navbar = () => {
                     <div className="flex items-center gap-1.5 bg-card/30 backdrop-blur-md rounded-2xl p-1.5 border border-border/50 ring-1 ring-border shadow-sm">
                         <button
                             onClick={() => setIsCartOpen(true)}
+                            aria-label={t('cart.title')}
                             className="hidden md:flex p-3 rounded-xl hover:bg-muted transition-all relative group overflow-hidden"
                         >
                             <ShoppingCart size={18} className="group-hover:scale-110 transition-transform relative z-10" />
@@ -183,6 +185,7 @@ export const Navbar = () => {
                             onClick={toggleTheme}
                             className="hidden md:flex p-3 rounded-xl hover:bg-muted transition-all group relative overflow-hidden"
                             title={resolvedTheme === 'dark' ? "Switch to Light Mode" : "Switch to Dark Mode"}
+                            aria-label={resolvedTheme === 'dark' ? "Switch to Light Mode" : "Switch to Dark Mode"}
                         >
                             {resolvedTheme === 'dark' ?
                                 <Sun size={18} className="group-hover:rotate-90 transition-transform relative z-10" /> :
@@ -204,6 +207,8 @@ export const Navbar = () => {
                     <button
                         className="lg:hidden p-3 rounded-2xl bg-primary text-white shadow-xl shadow-primary/30"
                         onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                        aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+                        aria-expanded={isMobileMenuOpen}
                     >
                         {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
                     </button>
@@ -256,6 +261,7 @@ export const Navbar = () => {
                             <div className="mt-4 grid grid-cols-3 gap-3">
                                 <button
                                     onClick={() => { setIsCartOpen(true); setIsMobileMenuOpen(false); }}
+                                    aria-label={t('cart.title')}
                                     className="p-5 rounded-3xl bg-card border border-border font-black flex items-center justify-center gap-3 relative"
                                 >
                                     <ShoppingCart size={18} />
@@ -274,6 +280,7 @@ export const Navbar = () => {
                                 </button>
                                 <button
                                     onClick={toggleTheme}
+                                    aria-label={resolvedTheme === 'dark' ? "Switch to Light Mode" : "Switch to Dark Mode"}
                                     className="p-5 rounded-3xl bg-card border border-border font-black flex items-center justify-center gap-3"
                                 >
                                     {resolvedTheme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}

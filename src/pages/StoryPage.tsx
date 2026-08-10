@@ -1,10 +1,19 @@
 import { motion } from 'framer-motion';
-import { Target, Users, HeartHandshake, ArrowRight, ShieldCheck, Globe, Star } from 'lucide-react';
+import { Target, Users, HeartHandshake, ArrowRight, ShieldCheck, Globe, Star, Compass } from 'lucide-react';
 import { Link } from 'wouter';
 import { useTranslation } from 'react-i18next';
+import { PRODUCTS } from '../data/products';
+import { InteractivePhoto } from '../components/InteractivePhoto';
+import { cn } from '../lib/utils';
+
+const GALLERY_SLUGS = ['sumac', 'allspice', 'black-pepper', 'cloves', 'garlic-powder', 'onion-powder', 'mahlab', 'chili-flakes'];
+const galleryProducts = GALLERY_SLUGS.map((slug) => PRODUCTS.find((p) => p.slug === slug)!);
+/** Every 3rd tile runs taller — breaks the grid into an editorial rhythm instead of a flat table. */
+const TALL_INDEXES = new Set([1, 4, 6]);
 
 export const StoryPage = () => {
     const { t, i18n } = useTranslation();
+    const language = i18n.language === 'en' ? 'en' : 'ar';
 
     return (
         <div className="pt-24 md:pt-32 lg:pt-40 pb-16 md:pb-20 lg:pb-32 px-6 min-h-screen bg-background selection:bg-primary selection:text-white relative overflow-hidden">
@@ -12,8 +21,8 @@ export const StoryPage = () => {
             <div className="absolute bottom-0 left-0 w-[300px] md:w-[400px] lg:w-[600px] h-[300px] md:h-[400px] lg:h-[600px] bg-secondary/5 blur-[120px] rounded-full translate-y-1/2 -translate-x-1/2 pointer-events-none" />
 
             <div className="max-w-7xl mx-auto relative z-10">
-                <Link href="/">
-                    <motion.button
+                <Link href="/" asChild>
+                    <motion.a
                         initial={{ opacity: 0, x: 20 }}
                         animate={{ opacity: 1, x: 0 }}
                         whileHover={{ x: -8 }}
@@ -21,7 +30,7 @@ export const StoryPage = () => {
                     >
                         <ArrowRight className="rtl:rotate-0 ltr:rotate-180 group-hover:scale-110 transition-transform text-primary" size={22} />
                         {t('story_page.back')}
-                    </motion.button>
+                    </motion.a>
                 </Link>
 
                 <header className="mb-20 md:mb-32 text-start">
@@ -80,21 +89,16 @@ export const StoryPage = () => {
                         className="relative lg:sticky lg:top-40 group"
                     >
                         <div className="absolute -inset-10 bg-primary/20 blur-[120px] opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
-                        <div className="relative rounded-2xl md:rounded-[3rem] lg:rounded-[5rem] overflow-hidden border border-border shadow-3xl bg-card p-6 md:p-8 lg:p-12 ring-1 ring-white/10">
-                            <div className="aspect-[4/3] bg-background rounded-2xl md:rounded-[4rem] flex items-center justify-center p-8 md:p-12 lg:p-16 overflow-hidden relative">
-                                <motion.div
-                                    animate={{ rotate: 360 }}
-                                    transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-                                    className="absolute inset-0 opacity-5"
-                                >
-                                    <Globe size={200} />
-                                </motion.div>
+                        <div className="relative rounded-2xl md:rounded-[3rem] lg:rounded-[5rem] overflow-hidden border border-border shadow-3xl bg-card p-3 md:p-4 ring-1 ring-white/10">
+                            <div className="aspect-[4/3] bg-background rounded-2xl md:rounded-[4rem] overflow-hidden relative">
                                 <img
-                                    src="/logo.jpeg"
-                                    alt="Logo"
-                                    className="w-4/5 h-4/5 object-contain group-hover:scale-110 transition-all duration-1000 relative z-10 scale-125"
-                                    style={{ filter: 'drop-shadow(0 4px 20px rgba(16, 185, 129, 0.25))' }}
+                                    src="/story/storefront.jpg"
+                                    alt={language === 'ar' ? 'واجهة محل فيتاكسبورت في غزة' : 'VitaXport storefront in Gaza'}
+                                    loading="lazy"
+                                    decoding="async"
+                                    className="w-full h-full object-cover group-hover:scale-110 transition-all duration-1000 relative z-10"
                                 />
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/0 to-black/0" />
                             </div>
                         </div>
                         <motion.div
@@ -152,6 +156,62 @@ export const StoryPage = () => {
                     </div>
                 </section>
 
+                <section className="py-16 md:py-20 lg:py-32 border-t border-border">
+                    <div className="text-center mb-16 md:mb-20">
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            whileInView={{ opacity: 1 }}
+                            viewport={{ once: true }}
+                            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary/10 text-secondary font-black uppercase tracking-widest text-[10px] mb-6 md:mb-8 border border-secondary/20"
+                        >
+                            <Compass size={14} />
+                            <span>{language === 'ar' ? 'من أين نجلب الجودة' : 'Where the quality comes from'}</span>
+                        </motion.div>
+                        <h2 className="text-4xl md:text-5xl lg:text-6xl font-black mb-6 tracking-tight">
+                            {language === 'ar' ? 'كل حبة لها' : 'Every seed has a'} <span className="text-secondary italic">{language === 'ar' ? 'قصة منشأ' : 'story of origin'}</span>
+                        </h2>
+                        <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto font-medium">
+                            {language === 'ar'
+                                ? 'من سوريا والمكسيك والبرازيل ومدغشقر ومصر — نختار المصدر قبل أن نختار المنتج.'
+                                : 'From Syria, Mexico, Brazil, Madagascar and Egypt — we choose the origin before we choose the product.'}
+                        </p>
+                    </div>
+
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 auto-rows-[160px] md:auto-rows-[200px]">
+                        {galleryProducts.map((product, i) => (
+                            <motion.div
+                                key={product.id}
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ delay: (i % 4) * 0.08 }}
+                                className={cn('h-full', TALL_INDEXES.has(i) && 'row-span-2')}
+                            >
+                                <Link href="/spice-journey" className="block h-full">
+                                    <InteractivePhoto
+                                        src={`/shop/${product.slug}.jpg`}
+                                        alt={product.name[language]}
+                                        caption={product.name[language]}
+                                        eyebrow={product.origin?.[language]}
+                                        className="h-full aspect-auto"
+                                        rounded="rounded-2xl md:rounded-[2rem]"
+                                    />
+                                </Link>
+                            </motion.div>
+                        ))}
+                    </div>
+
+                    <div className="text-center mt-12">
+                        <Link
+                            href="/spice-journey"
+                            className="inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-card border border-border font-black hover:border-primary/30 hover:shadow-xl transition-all"
+                        >
+                            {language === 'ar' ? 'اقرأ رحلة البهارات كاملة' : 'Read the full spice journey'}
+                            <ArrowRight size={18} className="rtl:rotate-0 ltr:rotate-180" />
+                        </Link>
+                    </div>
+                </section>
+
                 <motion.section
                     initial={{ opacity: 0, y: 50 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -169,15 +229,15 @@ export const StoryPage = () => {
                                 : 'We are here to support you and provide the best food supply solutions for your company or organization. Contact us today to start working together.'}
                         </p>
                         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 md:gap-6">
-                            <Link href="/">
-                                <motion.button
+                            <Link href="/" asChild>
+                                <motion.a
                                     whileHover={{ scale: 1.05 }}
                                     whileTap={{ scale: 0.95 }}
                                     className="px-8 md:px-12 py-4 md:py-5 bg-primary text-white rounded-2xl font-black shadow-xl shadow-primary/20 flex items-center gap-3 text-lg"
                                 >
                                     {t('hero.cta')}
                                     <ArrowRight className="rtl:rotate-0 ltr:rotate-180" size={20} />
-                                </motion.button>
+                                </motion.a>
                             </Link>
                             <motion.a
                                 href="https://wa.me/970599994455"

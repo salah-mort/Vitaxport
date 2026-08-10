@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Mail, MapPin, Facebook, Instagram, Twitter, Linkedin, Heart, MessageCircle } from 'lucide-react';
+import { Mail, MapPin, Facebook, Instagram, Heart, MessageCircle } from 'lucide-react';
 import { Link } from 'wouter';
 import { useTranslation } from 'react-i18next';
 
@@ -19,7 +19,9 @@ export const Footer = () => {
                             <div className="w-14 h-14 rounded-2xl flex items-center justify-center overflow-hidden group-hover:scale-105 transition-transform duration-500 relative bg-white/10 p-2">
                                 <img
                                     src="/logo.jpeg"
-                                    alt="Logo"
+                                    alt="VitaXport"
+                                    loading="lazy"
+                                    decoding="async"
                                     className="w-full h-full object-contain drop-shadow-sm"
                                 />
                             </div>
@@ -35,10 +37,8 @@ export const Footer = () => {
                         </p>
                         <div className="flex gap-4">
                             {[
-                                { Icon: Facebook, href: 'https://facebook.com/vitaxport', color: '#1877F2', name: 'Facebook' },
-                                { Icon: Instagram, href: 'https://instagram.com/vitaxport', color: '#E4405F', name: 'Instagram' },
-                                { Icon: Twitter, href: 'https://twitter.com/vitaxport', color: '#1DA1F2', name: 'Twitter' },
-                                { Icon: Linkedin, href: 'https://linkedin.com/company/vitaxport', color: '#0A66C2', name: 'LinkedIn' }
+                                { Icon: Facebook, href: 'https://www.facebook.com/vitaxport', color: '#1877F2', name: 'Facebook' },
+                                { Icon: Instagram, href: 'https://www.instagram.com/vitaxport.ps', color: '#E4405F', name: 'Instagram' },
                             ].map((social, i) => (
                                 <motion.a
                                     key={i}
@@ -62,18 +62,26 @@ export const Footer = () => {
                     <div className="text-start">
                         <h4 className="font-black mb-10 uppercase tracking-[0.2em] text-[10px] text-primary/60">{t('footer.sitemap')}</h4>
                         <ul className="space-y-6 text-lg font-black">
-                            <li><Link href="/"><a className="hover:text-primary transition-colors flex items-center gap-3 group">
+                            <li><Link href="/" className="hover:text-primary transition-colors flex items-center gap-3 group">
                                 <div className="w-1.5 h-1.5 rounded-full bg-primary/20 group-hover:bg-primary transition-colors" />
                                 {t('nav.home')}
-                            </a></Link></li>
-                            <li><Link href="/story"><a className="hover:text-primary transition-colors flex items-center gap-3 group">
+                            </Link></li>
+                            <li><Link href="/story" className="hover:text-primary transition-colors flex items-center gap-3 group">
                                 <div className="w-1.5 h-1.5 rounded-full bg-primary/20 group-hover:bg-primary transition-colors" />
                                 {t('nav.story')}
-                            </a></Link></li>
-                            <li><Link href="/shop"><a className="hover:text-primary transition-colors flex items-center gap-3 group">
+                            </Link></li>
+                            <li><Link href="/shop" className="hover:text-primary transition-colors flex items-center gap-3 group">
                                 <div className="w-1.5 h-1.5 rounded-full bg-primary/20 group-hover:bg-primary transition-colors" />
                                 {t('nav.shop')}
-                            </a></Link></li>
+                            </Link></li>
+                            <li><Link href="/showcase" className="hover:text-primary transition-colors flex items-center gap-3 group">
+                                <div className="w-1.5 h-1.5 rounded-full bg-primary/20 group-hover:bg-primary transition-colors" />
+                                {t('nav.showcase')}
+                            </Link></li>
+                            <li><Link href="/spice-journey" className="hover:text-primary transition-colors flex items-center gap-3 group">
+                                <div className="w-1.5 h-1.5 rounded-full bg-primary/20 group-hover:bg-primary transition-colors" />
+                                {t('nav.spice-journey')}
+                            </Link></li>
                         </ul>
                     </div>
 

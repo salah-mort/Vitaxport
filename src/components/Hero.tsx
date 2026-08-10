@@ -1,12 +1,19 @@
 import { motion } from 'framer-motion';
 import { ArrowLeft, ShieldCheck } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'wouter';
+import { PRODUCTS, BADGES } from '../data/products';
+import { InteractivePhoto } from './InteractivePhoto';
+
+const STRIP_SLUGS = ['sumac', 'black-pepper', 'cloves', 'garlic-powder', 'chili-flakes', 'fe-bbq'];
+const stripProducts = STRIP_SLUGS.map((slug) => PRODUCTS.find((p) => p.slug === slug)!);
 
 export const Hero = () => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
+    const language = i18n.language === 'en' ? 'en' : 'ar';
 
     return (
-        <section id="home" className="relative min-h-[90vh] flex items-center justify-center overflow-hidden pt-24 md:pt-32 pb-16 md:pb-20">
+        <section id="home" className="relative min-h-[90vh] flex flex-col items-center justify-center overflow-hidden pt-24 md:pt-32 pb-16 md:pb-20">
             <div className="absolute inset-0 z-0 pointer-events-none">
                 <motion.div
                     animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3] }}
@@ -93,16 +100,57 @@ export const Hero = () => {
                     transition={{ duration: 1, ease: "easeOut" }}
                     className="relative order-1 lg:order-2 px-4 md:px-0"
                 >
-                    <div className="relative z-10 w-full aspect-[4/3] rounded-2xl md:rounded-[3rem] overflow-hidden shadow-[0_50px_100px_-20px_rgba(0,0,0,0.3)] border border-white/10 bg-gradient-to-br from-primary/20 via-background to-secondary/10 backdrop-blur-3xl flex items-center justify-center p-6 md:p-12 lg:p-20">
-                        <div className="text-center">
-                            <div className="w-28 h-28 md:w-40 md:h-40 bg-white rounded-xl md:rounded-[2.5rem] flex items-center justify-center mx-auto shadow-2xl overflow-hidden p-6 ring-1 ring-black/5 relative">
-                                <img src="/logo.jpeg" alt="VitaXport" className="w-full h-full object-contain drop-shadow-md" />
-                                <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 to-transparent" />
-                            </div>
+                    <div className="relative z-10 w-full aspect-[4/3] rounded-2xl md:rounded-[3rem] overflow-hidden shadow-[0_50px_100px_-20px_rgba(0,0,0,0.3)] border border-white/10">
+                        <img
+                            src="/photos/spice-market.jpg"
+                            alt={language === 'ar' ? 'سوق بهارات شرق أوسطي' : 'Middle Eastern spice market'}
+                            loading="eager"
+                            decoding="async"
+                            className="w-full h-full object-cover"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-transparent" />
+                        <div className="absolute bottom-4 left-4 md:bottom-8 md:left-8 w-16 h-16 md:w-20 md:h-20 bg-white rounded-xl md:rounded-2xl flex items-center justify-center shadow-2xl overflow-hidden p-2.5 ring-1 ring-black/5">
+                            <img src="/logo.jpeg" alt="VitaXport" className="w-full h-full object-contain" />
                         </div>
                     </div>
                 </motion.div>
             </div>
+
+            {/* Real product strip — interactive teaser into the catalogue */}
+            <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8, delay: 0.3 }}
+                className="relative z-10 mt-16 md:mt-24 w-full max-w-7xl mx-auto px-6"
+            >
+                <div className="flex items-center justify-between mb-6 px-1">
+                    <span className="text-xs font-black uppercase tracking-[0.2em] text-muted-foreground">
+                        {language === 'ar' ? 'من كتالوجنا' : 'From our catalogue'}
+                    </span>
+                    <Link href="/showcase" className="text-sm font-black text-primary hover:underline">
+                        {language === 'ar' ? 'شاهد المعرض ←' : 'View Showcase →'}
+                    </Link>
+                </div>
+                <div className="flex gap-4 md:gap-5 overflow-x-auto pb-3 no-scrollbar snap-x snap-mandatory">
+                    {stripProducts.map((product) => (
+                        <Link
+                            key={product.id}
+                            href="/showcase"
+                            className="shrink-0 w-[150px] md:w-[190px] snap-start"
+                        >
+                            <InteractivePhoto
+                                src={`/shop/${product.slug}.jpg`}
+                                alt={product.name[language]}
+                                caption={product.name[language]}
+                                eyebrow={product.badge ? BADGES[product.badge][language] : undefined}
+                                className="aspect-[3/4]"
+                                rounded="rounded-[1.5rem]"
+                            />
+                        </Link>
+                    ))}
+                </div>
+            </motion.div>
         </section>
     );
 };

@@ -3,15 +3,16 @@ import { motion } from 'framer-motion';
 import { X, ShoppingBag, Trash2, Plus, Minus, ArrowRight } from 'lucide-react';
 import { useCart } from '../contexts/CartContext';
 import { useLanguage } from '../contexts/LanguageContext';
-import { PRODUCTS } from '../data/products';
+import { PRODUCTS, formatPrice } from '../data/products';
 import { cn } from '../lib/utils';
 
 export const CartSidebar = () => {
-    const { cartItems, removeFromCart, updateQuantity, totalCount, isCartOpen, setIsCartOpen } = useCart();
+    const { cartItems, removeFromCart, updateQuantity, totalCount, totalPrice, isCartOpen, setIsCartOpen } = useCart();
     const { t, language } = useLanguage();
 
     const onClose = () => setIsCartOpen(false);
     const isRtl = language === 'ar';
+    const priceFor = (id: number) => PRODUCTS.find((p) => p.id === id)?.price ?? 0;
 
     // Close on Escape and lock the page behind the panel while it is open.
     useEffect(() => {
@@ -31,8 +32,11 @@ export const CartSidebar = () => {
     const nameFor = (id: number) => PRODUCTS.find((p) => p.id === id)?.name[language] ?? '';
 
     const handleCheckout = () => {
-        const lines = cartItems.map((item) => `- ${nameFor(item.id)} (${item.quantity}x)`).join('\n');
-        const message = `${t('cart.checkout_msg')}\n\n${lines}`;
+        const kg = language === 'ar' ? 'كغ' : 'kg';
+        const lines = cartItems
+            .map((item) => `- ${nameFor(item.id)}: ${item.quantity} ${kg} × ${priceFor(item.id)} ₪ = ${priceFor(item.id) * item.quantity} ₪`)
+            .join('\n');
+        const message = `${t('cart.checkout_msg')}\n\n${lines}\n\n${t('cart.total')}: ${totalPrice} ₪`;
         window.open(`https://wa.me/970599994455?text=${encodeURIComponent(message)}`, '_blank');
     };
 
@@ -106,6 +110,8 @@ export const CartSidebar = () => {
                                                 alt={nameFor(item.id)}
                                                 width={96}
                                                 height={96}
+                                                loading="lazy"
+                                                decoding="async"
                                                 className="h-full w-full object-cover"
                                             />
                                         </div>
@@ -124,27 +130,34 @@ export const CartSidebar = () => {
                                                     </button>
                                                 </div>
                                                 <p className="mt-1 text-sm font-black text-primary">
-                                                    {t('shop.price_on_request')}
+                                                    {formatPrice(priceFor(item.id), language)}
                                                 </p>
                                             </div>
 
-                                            <div className="flex items-center rounded-xl bg-muted p-1 w-fit">
-                                                <button
-                                                    onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                                                    aria-label="-"
-                                                    className="rounded-lg p-2.5 transition-all hover:bg-background disabled:opacity-40"
-                                                    disabled={item.quantity <= 1}
-                                                >
-                                                    <Minus size={14} />
-                                                </button>
-                                                <span className="w-10 text-center text-sm font-bold">{item.quantity}</span>
-                                                <button
-                                                    onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                                                    aria-label="+"
-                                                    className="rounded-lg p-2.5 transition-all hover:bg-background"
-                                                >
-                                                    <Plus size={14} />
-                                                </button>
+                                            <div className="flex items-center justify-between gap-3">
+                                                <div className="flex items-center rounded-xl bg-muted p-1 w-fit">
+                                                    <button
+                                                        onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                                                        aria-label="-"
+                                                        className="rounded-lg p-2.5 transition-all hover:bg-background disabled:opacity-40"
+                                                        disabled={item.quantity <= 1}
+                                                    >
+                                                        <Minus size={14} />
+                                                    </button>
+                                                    <span className="w-14 text-center text-sm font-bold">
+                                                        {item.quantity} {language === 'ar' ? 'كغ' : 'kg'}
+                                                    </span>
+                                                    <button
+                                                        onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                                                        aria-label="+"
+                                                        className="rounded-lg p-2.5 transition-all hover:bg-background"
+                                                    >
+                                                        <Plus size={14} />
+                                                    </button>
+                                                </div>
+                                                <span className="text-sm font-black">
+                                                    {priceFor(item.id) * item.quantity} ₪
+                                                </span>
                                             </div>
                                         </div>
                                     </motion.div>
@@ -154,6 +167,10 @@ export const CartSidebar = () => {
 
                         {cartItems.length > 0 && (
                             <div className="border-t border-border bg-card/50 p-6 backdrop-blur-xl md:p-8">
+                                <div className="mb-4 flex items-center justify-between">
+                                    <span className="font-bold text-muted-foreground">{t('cart.total')}</span>
+                                    <span className="text-2xl font-black tracking-tight text-primary">{totalPrice} ₪</span>
+                                </div>
                                 <p className="mb-6 text-sm font-medium leading-[1.9] text-muted-foreground">
                                     {t('cart.quote_note')}
                                 </p>

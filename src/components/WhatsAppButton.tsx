@@ -27,6 +27,7 @@ export const WhatsAppButton = () => {
             whileTap={{ scale: 0.9 }}
             className="fixed bottom-8 ltr:right-8 rtl:left-8 z-40 w-16 h-16 bg-[#25D366] text-white rounded-2xl flex items-center justify-center shadow-2xl shadow-[#25D366]/30 group"
             title={language === 'ar' ? 'تواصل معنا عبر واتساب' : 'Contact us on WhatsApp'}
+            aria-label={language === 'ar' ? 'تواصل معنا عبر واتساب' : 'Contact us on WhatsApp'}
         >
             <MessageCircle size={32} fill="currentColor" stroke="none" />
 

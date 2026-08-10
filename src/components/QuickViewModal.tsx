@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { X, ShoppingBag, CheckCircle2 } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
-import { BADGES, type Product } from '../data/products';
+import { BADGES, formatPrice, type Product } from '../data/products';
 
 interface QuickViewModalProps {
     product: Product | null;
@@ -95,7 +95,7 @@ export const QuickViewModal = ({ product, onClose, onAddToCart }: QuickViewModal
                                 </div>
                             </div>
 
-                            <div className="mb-6 text-lg font-black text-primary">{t('shop.price_on_request')}</div>
+                            <div className="mb-6 text-lg font-black text-primary">{formatPrice(product.price, language)}</div>
 
                             <button
                                 onClick={() => {

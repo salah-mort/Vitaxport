@@ -8,6 +8,8 @@ const resources = {
                 home: 'الرئيسية',
                 story: 'قصتنا',
                 shop: 'المتجر',
+                showcase: 'المعرض',
+                'spice-journey': 'رحلة البهارات',
                 services: 'كيف نعمل',
                 contact: 'اتصل بنا'
             },
@@ -152,7 +154,6 @@ const resources = {
                 filter: 'تصفية',
                 all: 'الكل',
                 buy: 'إضافة للطلب',
-                price_on_request: 'السعر عند الطلب',
                 count_label: 'صنف',
                 empty: {
                     title: 'لا توجد منتجات حالياً',
@@ -205,7 +206,7 @@ const resources = {
                 items: 'منتجات',
                 remove: 'حذف',
                 close: 'إغلاق السلة',
-                quote_note: 'أرسل قائمة طلبك عبر واتساب وسنرد بعرض سعر شامل الشحن خلال 24 ساعة.',
+                quote_note: 'الأسعار للكيلو الواحد ولا تشمل الشحن. أرسل قائمة طلبك عبر واتساب وسنرد بتكلفة الشحن خلال 24 ساعة.',
                 continue: 'متابعة التسوق',
                 checkout_msg: 'مرحباً فيتاكسبورت، أود طلب عرض سعر للأصناف التالية:'
             }
@@ -217,6 +218,8 @@ const resources = {
                 home: 'Home',
                 story: 'Our Story',
                 shop: 'Shop',
+                showcase: 'Showcase',
+                'spice-journey': 'Spice Journey',
                 services: 'How It Works',
                 contact: 'Contact'
             },
@@ -361,7 +364,6 @@ const resources = {
                 filter: 'Filter',
                 all: 'All',
                 buy: 'Add to Order',
-                price_on_request: 'Price on request',
                 count_label: 'items',
                 empty: {
                     title: 'No products found',
@@ -414,7 +416,7 @@ const resources = {
                 items: 'items',
                 remove: 'Remove',
                 close: 'Close cart',
-                quote_note: 'Send your list over WhatsApp and we will reply with a quote including shipping within 24 hours.',
+                quote_note: 'Prices are per kilogram and do not include shipping. Send your list over WhatsApp and we will reply with the shipping cost within 24 hours.',
                 continue: 'Continue Shopping',
                 checkout_msg: 'Hello VitaXport, I would like a quote for the following items:'
             }

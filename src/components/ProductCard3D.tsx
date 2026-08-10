@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from 'framer-motion';
 import { ShoppingBag, ArrowUpRight } from 'lucide-react';
 import { cn } from '../lib/utils';
-import { BADGES, type Product } from '../data/products';
+import { BADGES, formatPrice, type Product } from '../data/products';
 import { useLanguage } from '../contexts/LanguageContext';
 
 interface ProductCard3DProps {
@@ -131,7 +131,7 @@ export const ProductCard3D = ({ product, index, onQuickView, onAddToCart }: Prod
                     </p>
 
                     <div className="mt-auto flex items-center justify-between gap-3 border-t border-border/60 pt-5">
-                        <span className="text-sm font-black text-primary">{t('shop.price_on_request')}</span>
+                        <span className="text-sm font-black text-primary">{formatPrice(product.price, language)}</span>
                         <button
                             onClick={() => onAddToCart(product)}
                             aria-label={`${t('shop.buy')} — ${name}`}

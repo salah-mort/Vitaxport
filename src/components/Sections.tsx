@@ -3,6 +3,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Shield, CheckCircle2, AlertTriangle, Clock, Building2, Truck, MessageCircle, Star, Send, Loader2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '../lib/utils';
+import { InteractivePhoto } from './InteractivePhoto';
+
+const STEP_SLUGS = ['cloves', 'ginger-whole', 'chili-flakes'];
 
 export const ProblemSection = () => {
     const { t } = useTranslation();
@@ -10,7 +13,17 @@ export const ProblemSection = () => {
 
     return (
         <section id="problem" className="py-14 md:py-20 lg:py-32 px-6 relative overflow-hidden bg-muted/20">
-            <div className="max-w-5xl mx-auto">
+            <div className="absolute inset-0 z-0">
+                <img
+                    src="/photos/cargo-port.jpg"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover opacity-[0.07] dark:opacity-[0.1]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-b from-muted/20 via-muted/20 to-muted/20" />
+            </div>
+            <div className="max-w-5xl mx-auto relative z-10">
                 <div className="text-center mb-16">
                     <motion.div
                         initial={{ opacity: 0, scale: 0.9 }}
@@ -107,12 +120,17 @@ export const SolutionSection = () => {
                             transition={{ delay: idx * 0.15 }}
                             className="relative group"
                         >
-                            <div className="p-8 md:p-10 rounded-xl md:rounded-[2.5rem] bg-card border border-border hover:border-primary/30 transition-all duration-500 hover:shadow-xl relative overflow-hidden">
-                                <div className="text-6xl md:text-7xl font-black text-primary/10 absolute top-4 right-6 leading-none select-none">
-                                    {step.num}
-                                </div>
-                                <div className="relative z-10">
-                                    <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center text-3xl mb-8 group-hover:scale-110 group-hover:bg-primary group-hover:text-white transition-all duration-500">
+                            <div className="rounded-xl md:rounded-[2.5rem] bg-card border border-border hover:border-primary/30 transition-all duration-500 hover:shadow-xl relative overflow-hidden">
+                                <InteractivePhoto
+                                    src={`/shop/${STEP_SLUGS[idx]}.jpg`}
+                                    alt={step.title}
+                                    className="aspect-[16/10] rounded-none border-0"
+                                />
+                                <div className="p-8 md:p-10 relative">
+                                    <div className="text-6xl md:text-7xl font-black text-primary/10 absolute top-4 right-6 leading-none select-none">
+                                        {step.num}
+                                    </div>
+                                    <div className="w-16 h-16 -mt-16 mb-6 rounded-2xl bg-primary text-white shadow-xl shadow-primary/30 flex items-center justify-center text-3xl relative z-10 group-hover:scale-110 transition-all duration-500">
                                         {idx === 0 ? '🌍' : idx === 1 ? '📦' : '🚚'}
                                     </div>
                                     <h3 className="text-2xl md:text-3xl font-black mb-4">{step.title}</h3>
@@ -143,6 +161,8 @@ export const SolutionSection = () => {
         </section>
     );
 };
+
+const BENEFIT_ICON_IMAGES = ['/icons/speed.jpg', '/icons/quality.jpg', '/icons/variety.jpg'];
 
 export const BenefitsSection = () => {
     const { t } = useTranslation();
@@ -183,8 +203,8 @@ export const BenefitsSection = () => {
                             className="p-6 md:p-8 lg:p-12 rounded-2xl md:rounded-[3rem] bg-card border border-border text-center group cursor-default relative overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500"
                         >
                             <div className="absolute top-0 left-0 w-full h-1 bg-secondary scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-right" />
-                            <div className="w-16 h-16 md:w-20 md:h-20 rounded-xl md:rounded-[2rem] bg-secondary/10 flex items-center justify-center text-3xl md:text-4xl mx-auto mb-6 md:mb-8 group-hover:scale-110 group-hover:rotate-3 transition-all duration-500">
-                                {item.icon}
+                            <div className="w-16 h-16 md:w-20 md:h-20 rounded-xl md:rounded-[2rem] overflow-hidden mx-auto mb-6 md:mb-8 group-hover:scale-110 group-hover:rotate-3 transition-all duration-500 shadow-lg">
+                                <img src={BENEFIT_ICON_IMAGES[idx]} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
                             </div>
                             <h3 className="text-2xl font-black mb-4 group-hover:text-secondary transition-colors">{item.title}</h3>
                             <p className="text-muted-foreground font-medium leading-relaxed text-lg">{item.desc}</p>
@@ -195,6 +215,8 @@ export const BenefitsSection = () => {
         </section>
     );
 };
+
+const PLAN_ICON_IMAGES: (string | null)[] = ['/icons/chat.jpg', '/icons/inquiry.jpg', null];
 
 export const PlanSection = () => {
     const { t } = useTranslation();
@@ -233,8 +255,12 @@ export const PlanSection = () => {
                             transition={{ delay: idx * 0.1 }}
                             className="flex md:flex-col items-center gap-5 md:gap-6 md:text-center flex-1 w-full"
                         >
-                            <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center text-3xl flex-shrink-0">
-                                {step.icon}
+                            <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center text-3xl flex-shrink-0 overflow-hidden shadow-lg">
+                                {PLAN_ICON_IMAGES[idx] ? (
+                                    <img src={PLAN_ICON_IMAGES[idx]!} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                                ) : (
+                                    step.icon
+                                )}
                             </div>
                             <div className="md:text-center text-start">
                                 <div className="text-sm font-black text-primary uppercase tracking-wider mb-1">0{idx + 1}</div>
@@ -422,15 +448,31 @@ export const FinalCTA = () => {
     const { t } = useTranslation();
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSuccess, setIsSuccess] = useState(false);
+    const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
+    };
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
+
+        const message = [
+            `${t('contact.form.name')}: ${formData.name}`,
+            `${t('contact.form.email')}: ${formData.email}`,
+            `${t('contact.form.message')}: ${formData.message}`,
+        ].join('\n');
+
+        const whatsappUrl = `https://wa.me/970599994455?text=${encodeURIComponent(message)}`;
+        window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+
         setIsSubmitting(true);
         setTimeout(() => {
             setIsSubmitting(false);
             setIsSuccess(true);
+            setFormData({ name: '', email: '', message: '' });
             setTimeout(() => setIsSuccess(false), 5000);
-        }, 2000);
+        }, 800);
     };
 
     return (
@@ -539,27 +581,39 @@ export const FinalCTA = () => {
                                 onSubmit={handleSubmit}
                             >
                                 <div className="space-y-1.5">
-                                    <label className="text-[10px] font-black uppercase tracking-widest opacity-60 mx-3">{t('contact.form.name')}</label>
+                                    <label htmlFor="finalcta-name" className="text-[10px] font-black uppercase tracking-widest opacity-60 mx-3">{t('contact.form.name')}</label>
                                     <input
+                                        id="finalcta-name"
+                                        name="name"
                                         required
                                         type="text"
+                                        value={formData.name}
+                                        onChange={handleChange}
                                         placeholder={t('contact.form.name_placeholder')}
                                         className="w-full p-4 rounded-xl bg-background/50 border border-border focus:border-primary focus:ring-4 focus:ring-primary/10 outline-none transition-all font-medium text-base"
                                     />
                                 </div>
                                 <div className="space-y-1.5">
-                                    <label className="text-[10px] font-black uppercase tracking-widest opacity-60 mx-3">{t('contact.form.email')}</label>
+                                    <label htmlFor="finalcta-email" className="text-[10px] font-black uppercase tracking-widest opacity-60 mx-3">{t('contact.form.email')}</label>
                                     <input
+                                        id="finalcta-email"
+                                        name="email"
                                         required
                                         type="email"
+                                        value={formData.email}
+                                        onChange={handleChange}
                                         placeholder={t('contact.form.email_placeholder')}
                                         className="w-full p-4 rounded-xl bg-background/50 border border-border focus:border-primary focus:ring-4 focus:ring-primary/10 outline-none transition-all font-medium text-base"
                                     />
                                 </div>
                                 <div className="space-y-1.5">
-                                    <label className="text-[10px] font-black uppercase tracking-widest opacity-60 mx-3">{t('contact.form.message')}</label>
+                                    <label htmlFor="finalcta-message" className="text-[10px] font-black uppercase tracking-widest opacity-60 mx-3">{t('contact.form.message')}</label>
                                     <textarea
+                                        id="finalcta-message"
+                                        name="message"
                                         required
+                                        value={formData.message}
+                                        onChange={handleChange}
                                         placeholder={t('contact.form.message_placeholder')}
                                         rows={3}
                                         className="w-full p-4 rounded-xl bg-background/50 border border-border focus:border-primary focus:ring-4 focus:ring-primary/10 outline-none transition-all font-medium text-base resize-none"

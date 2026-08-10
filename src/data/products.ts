@@ -5,8 +5,7 @@
  * UI copy: keeping them together means a product can never drift out of sync with
  * its image, category or origin the way a positional array merge allows.
  *
- * `price` is intentionally absent — the catalogue is quoted per order. The cards
- * render "السعر عند الطلب" and route the customer to WhatsApp.
+ * `price` is NIS (₪) per kilogram, from the company's official price list.
  */
 
 export type Bilingual = { ar: string; en: string };
@@ -24,6 +23,8 @@ export interface Product {
     category: CategoryKey;
     origin?: Bilingual;
     badge?: BadgeKey;
+    /** NIS per kilogram */
+    price: number;
 }
 
 export const CATEGORIES: { key: CategoryKey; label: Bilingual }[] = [
@@ -38,10 +39,14 @@ export const BADGES: Record<BadgeKey, Bilingual> = {
     premium: { ar: 'نخب أول', en: 'Premium Grade' },
 };
 
+export const formatPrice = (price: number, language: 'ar' | 'en') =>
+    language === 'ar' ? `${price} ₪ / كغ` : `₪${price} / kg`;
+
 export const PRODUCTS: Product[] = [
     {
         id: 1,
         slug: 'sumac',
+        price: 29,
         name: { ar: 'سماق سوري حب', en: 'Syrian Sumac, Whole' },
         desc: {
             ar: 'سماق سوري حب كامل، لون أحمر داكن وحموضة متوازنة. يُطحن عند الطلب للحفاظ على الزيوت العطرية.',
@@ -54,6 +59,7 @@ export const PRODUCTS: Product[] = [
     {
         id: 2,
         slug: 'allspice',
+        price: 29,
         name: { ar: 'بهار طبيخ حب مكسيكي', en: 'Mexican Allspice, Whole' },
         desc: {
             ar: 'بهار طبيخ حب من المكسيك، نكهة دافئة تجمع القرفة والقرنفل وجوزة الطيب. أساس خلطات الطبخ الشامية.',
@@ -65,6 +71,7 @@ export const PRODUCTS: Product[] = [
     {
         id: 3,
         slug: 'black-pepper',
+        price: 27,
         name: { ar: 'فلفل أسود حب برازيلي', en: 'Brazilian Black Pepper, Whole' },
         desc: {
             ar: 'فلفل أسود حب برازيلي، حبة ممتلئة وزيت طيّار عالٍ يعطي حرارة نظيفة وعطراً قوياً.',
@@ -77,6 +84,7 @@ export const PRODUCTS: Product[] = [
     {
         id: 4,
         slug: 'white-pepper',
+        price: 45,
         name: { ar: 'فلفل أبيض حب', en: 'White Pepper, Whole' },
         desc: {
             ar: 'فلفل أبيض حب، حرارة أنعم من الأسود بدون تغيير لون الطبخة. مثالي للشوربات والصلصات البيضاء.',
@@ -87,6 +95,7 @@ export const PRODUCTS: Product[] = [
     {
         id: 5,
         slug: 'cloves',
+        price: 36,
         name: { ar: 'قرنفل زهر مدغشقر', en: 'Madagascar Clove Buds' },
         desc: {
             ar: 'قرنفل زهر من مدغشقر، براعم كاملة غنية بالأوجينول برائحة نفّاذة تدوم طويلاً في التخزين.',
@@ -99,6 +108,7 @@ export const PRODUCTS: Product[] = [
     {
         id: 6,
         slug: 'mahlab',
+        price: 125,
         name: { ar: 'محلب أبيض حب', en: 'White Mahlab, Whole' },
         desc: {
             ar: 'محلب أبيض حب، نواة كرز عطرية بنكهة بين اللوز المر والفانيليا. أساسي في المعمول والكعك.',
@@ -109,6 +119,7 @@ export const PRODUCTS: Product[] = [
     {
         id: 7,
         slug: 'onion-slices',
+        price: 21,
         name: { ar: 'بصل شرائح', en: 'Dried Onion Slices' },
         desc: {
             ar: 'بصل مجفف شرائح، يعود لقوامه بالماء خلال دقائق ويحتفظ بحلاوته. بديل عملي للبصل الطازج في التصنيع.',
@@ -119,6 +130,7 @@ export const PRODUCTS: Product[] = [
     {
         id: 8,
         slug: 'onion-powder',
+        price: 18,
         name: { ar: 'بصل بودرة مصري', en: 'Egyptian Onion Powder' },
         desc: {
             ar: 'بصل بودرة مصري ناعم، ذوبان فوري وتوزيع متجانس في الخلطات الجافة والتتبيلات.',
@@ -130,6 +142,7 @@ export const PRODUCTS: Product[] = [
     {
         id: 9,
         slug: 'garlic-cloves',
+        price: 21,
         name: { ar: 'توم حب فصوص', en: 'Garlic Cloves, Whole' },
         desc: {
             ar: 'توم حب فصوص مجفف، فصوص كاملة بنكهة مركزة وعمر تخزين طويل مقارنة بالطازج.',
@@ -140,6 +153,7 @@ export const PRODUCTS: Product[] = [
     {
         id: 10,
         slug: 'garlic-powder',
+        price: 18,
         name: { ar: 'توم بودرة مصري', en: 'Egyptian Garlic Powder' },
         desc: {
             ar: 'توم بودرة مصري، طحن ناعم بدون تكتّل، نكهة ثابتة من شحنة لأخرى.',
@@ -152,6 +166,7 @@ export const PRODUCTS: Product[] = [
     {
         id: 11,
         slug: 'mint',
+        price: 35,
         name: { ar: 'نعناع مجروش', en: 'Crushed Mint' },
         desc: {
             ar: 'نعناع مجروش مجفف بالظل للحفاظ على اللون الأخضر والزيت العطري. للشاي واللبنة والشوربات.',
@@ -162,6 +177,7 @@ export const PRODUCTS: Product[] = [
     {
         id: 12,
         slug: 'ginger-whole',
+        price: 22,
         name: { ar: 'زنجبيل حب حصى', en: 'Whole Ginger Pieces' },
         desc: {
             ar: 'زنجبيل حب حصى، قطع جذر مجففة كاملة تحتفظ بحدّتها حتى الطحن.',
@@ -172,6 +188,7 @@ export const PRODUCTS: Product[] = [
     {
         id: 13,
         slug: 'ginger-ground',
+        price: 22,
         name: { ar: 'زنجبيل مطحون', en: 'Ground Ginger' },
         desc: {
             ar: 'زنجبيل مطحون ناعم، لون ذهبي فاتح وحدّة متوازنة. جاهز للمخبوزات والمشروبات الساخنة.',
@@ -182,6 +199,7 @@ export const PRODUCTS: Product[] = [
     {
         id: 14,
         slug: 'bay-leaves',
+        price: 23,
         name: { ar: 'ورق غار', en: 'Bay Leaves' },
         desc: {
             ar: 'ورق غار كامل غير مكسّر، لون أخضر باهت ورائحة راتنجية تتحرر ببطء في الطبخ الطويل.',
@@ -192,6 +210,7 @@ export const PRODUCTS: Product[] = [
     {
         id: 15,
         slug: 'oregano',
+        price: 26,
         name: { ar: 'زعتر أورجيانو', en: 'Oregano' },
         desc: {
             ar: 'زعتر أورجيانو مجفف، ورق مفروط بنكهة حادة ومميزة. للبيتزا والصلصات والمشاوي.',
@@ -202,6 +221,7 @@ export const PRODUCTS: Product[] = [
     {
         id: 16,
         slug: 'chili-flakes',
+        price: 26,
         name: { ar: 'شطة مجروشة نخب', en: 'Crushed Chilli, Premium Grade' },
         desc: {
             ar: 'شطة مجروشة نخب أول، لون أحمر زاهٍ ونسبة بذور متحكم بها لحرارة ثابتة في كل شحنة.',
@@ -213,6 +233,7 @@ export const PRODUCTS: Product[] = [
     {
         id: 17,
         slug: 'fe-ketchup',
+        price: 28,
         name: { ar: 'مُكسب طعام كاتشب جيوفيدان', en: 'Giovidan Ketchup Seasoning' },
         desc: {
             ar: 'مُكسب طعام بنكهة الكاتشب من جيوفيدان، مسحوق للرش على الشيبس والمقرمشات والوجبات السريعة.',
@@ -223,6 +244,7 @@ export const PRODUCTS: Product[] = [
     {
         id: 18,
         slug: 'fe-chili',
+        price: 28,
         name: { ar: 'مُكسب طعام شطة جيوفيدان', en: 'Giovidan Chilli Seasoning' },
         desc: {
             ar: 'مُكسب طعام بنكهة الشطة من جيوفيدان، حرارة متوازنة مع لون أحمر جذاب يثبت على المنتج.',
@@ -233,6 +255,7 @@ export const PRODUCTS: Product[] = [
     {
         id: 19,
         slug: 'fe-cheese',
+        price: 28,
         name: { ar: 'مُكسب طعام جبنة جيوفيدان', en: 'Giovidan Cheese Seasoning' },
         desc: {
             ar: 'مُكسب طعام بنكهة الجبنة من جيوفيدان، نكهة كريمية مالحة تناسب المقرمشات والبوشار.',
@@ -243,6 +266,7 @@ export const PRODUCTS: Product[] = [
     {
         id: 20,
         slug: 'fe-bbq',
+        price: 45,
         name: { ar: 'مُكسب طعام باربكيو جيوفيدان', en: 'Giovidan Barbecue Seasoning' },
         desc: {
             ar: 'مُكسب طعام بنكهة الباربكيو من جيوفيدان، مزيج مدخّن حلو-مالح للوجبات الخفيفة والمشاوي.',

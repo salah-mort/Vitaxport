@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
+import { PRODUCTS } from '../data/products';
 
 /**
  * Only identity is persisted — never the translated name. Storing the display
@@ -21,6 +22,8 @@ interface CartContextType {
     updateQuantity: (productId: number, quantity: number) => void;
     clearCart: () => void;
     totalCount: number;
+    /** Sum of price(₪/kg) × quantity(kg), looked up live from the catalogue — never stored on the item. */
+    totalPrice: number;
     isCartOpen: boolean;
     setIsCartOpen: (open: boolean) => void;
 }
@@ -104,6 +107,9 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
 
     const totalCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
+    const priceFor = (id: number) => PRODUCTS.find((p) => p.id === id)?.price ?? 0;
+    const totalPrice = cartItems.reduce((sum, item) => sum + priceFor(item.id) * item.quantity, 0);
+
     return (
         <CartContext.Provider
             value={{
@@ -113,6 +119,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
                 updateQuantity,
                 clearCart,
                 totalCount,
+                totalPrice,
                 isCartOpen,
                 setIsCartOpen,
             }}
